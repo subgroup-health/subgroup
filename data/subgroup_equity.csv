@@ -1,0 +1,4 @@
+group,category,screened_pct,n_eligible,source_note
+Public Insurance,insurance,23.5,4500,Starter subgroup row (verify exact BRFSS slice)
+Private Insurance,insurance,17.6,3200,Starter subgroup row (verify exact BRFSS slice)
+Uninsured,insurance,4.5,950,Starter subgroup row (verify exact BRFSS slice)
