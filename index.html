@@ -23,7 +23,6 @@
       --teal-soft: #ccfbf1;
       --amber: #b45309;
       --rose: #be123c;
-      --rose-soft: #ffe4e6;
       --radius: 14px;
       --shadow: 0 1px 3px rgba(15, 23, 42, 0.05), 0 8px 24px rgba(15, 23, 42, 0.04);
     }
@@ -38,7 +37,6 @@
       -webkit-font-smoothing: antialiased;
     }
 
-    /* Top Nav */
     .topbar {
       background: var(--surface);
       border-bottom: 1px solid var(--border);
@@ -77,23 +75,16 @@
       font-size: 0.88rem;
       font-weight: 500;
     }
-    .nav-links a {
-      color: var(--ink-soft);
-      text-decoration: none;
-    }
+    .nav-links a { color: var(--ink-soft); text-decoration: none; }
     .nav-links a:hover { color: var(--navy); }
 
-    /* Container */
     .container {
       max-width: 1080px;
       margin: 0 auto;
       padding: 2.5rem 1.25rem 4rem;
     }
 
-    /* Hero */
-    .hero {
-      margin-bottom: 2.25rem;
-    }
+    .hero { margin-bottom: 2.25rem; }
     .eyebrow {
       display: inline-block;
       font-size: 0.75rem;
@@ -121,7 +112,6 @@
       max-width: 68ch;
     }
 
-    /* KPI Strip */
     .kpi-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
@@ -149,12 +139,8 @@
       margin: 0.25rem 0 0.2rem;
       color: var(--navy);
     }
-    .kpi-note {
-      font-size: 0.82rem;
-      color: var(--ink-muted);
-    }
+    .kpi-note { font-size: 0.82rem; color: var(--ink-muted); }
 
-    /* Section Card */
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -183,12 +169,7 @@
       max-width: 68ch;
     }
 
-    /* Buttons */
-    .btn-group {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.5rem;
-    }
+    .btn-group { display: flex; flex-wrap: wrap; gap: 0.5rem; }
     .btn {
       font-family: inherit;
       font-size: 0.86rem;
@@ -201,28 +182,12 @@
       cursor: pointer;
       transition: all 0.15s ease;
     }
-    .btn:hover {
-      border-color: var(--navy);
-      color: var(--navy);
-    }
-    .btn.active {
-      background: var(--navy);
-      color: #ffffff;
-      border-color: var(--navy);
-    }
+    .btn:hover { border-color: var(--navy); color: var(--navy); }
+    .btn.active { background: var(--navy); color: #ffffff; border-color: var(--navy); }
 
-    .chart-box {
-      position: relative;
-      height: 330px;
-      width: 100%;
-    }
-    .chart-box-sm {
-      position: relative;
-      height: 270px;
-      width: 100%;
-    }
+    .chart-box { position: relative; height: 330px; width: 100%; }
+    .chart-box-sm { position: relative; height: 270px; width: 100%; }
 
-    /* Stats Summary Bar */
     .stat-strip {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
@@ -257,7 +222,6 @@
       color: var(--ink);
     }
 
-    /* Slider */
     .slider-row {
       display: flex;
       flex-wrap: wrap;
@@ -268,18 +232,9 @@
       background: var(--surface-subtle);
       border-radius: 10px;
     }
-    .slider-row label {
-      font-size: 0.88rem;
-      font-weight: 600;
-      color: var(--ink);
-    }
-    input[type="range"] {
-      flex: 1;
-      min-width: 180px;
-      accent-color: var(--navy);
-    }
+    .slider-row label { font-size: 0.88rem; font-weight: 600; color: var(--ink); }
+    input[type="range"] { flex: 1; min-width: 180px; accent-color: var(--navy); }
 
-    /* Two-column layout */
     .two-col {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
@@ -300,23 +255,10 @@
       color: var(--navy);
       margin-bottom: 0.35rem;
     }
-    .bio-card h3 {
-      font-size: 1rem;
-      margin-bottom: 0.35rem;
-      color: var(--ink);
-    }
-    .bio-card p {
-      font-size: 0.88rem;
-      color: var(--ink-soft);
-    }
+    .bio-card h3 { font-size: 1rem; margin-bottom: 0.35rem; color: var(--ink); }
+    .bio-card p { font-size: 0.88rem; color: var(--ink-soft); }
 
-    /* Poll */
-    .poll-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.6rem;
-      margin-top: 0.9rem;
-    }
+    .poll-row { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 0.9rem; }
     #poll-feedback {
       margin-top: 0.75rem;
       font-size: 0.9rem;
@@ -324,7 +266,6 @@
       color: var(--teal);
     }
 
-    /* Footer */
     footer {
       max-width: 1080px;
       margin: 0 auto;
@@ -333,9 +274,7 @@
       font-size: 0.82rem;
       color: var(--ink-muted);
     }
-    .disclaimer {
-      margin-top: 0.5rem;
-    }
+    .disclaimer { margin-top: 0.5rem; }
 
     @media (max-width: 640px) {
       .nav-links { display: none; }
@@ -365,43 +304,20 @@
       </p>
     </header>
 
-    <section class="kpi-grid" aria-label="Headline metrics">
-      <div class="kpi-card">
-        <div class="kpi-label">National Eligible Screened</div>
-        <div class="kpi-val">24.4%</div>
-        <div class="kpi-note">Illustrative benchmark · CDC BRFSS / ALA</div>
-      </div>
-      <div class="kpi-card">
-        <div class="kpi-label">State Range Spread</div>
-        <div class="kpi-val" style="color: var(--rose);">25.2 pts</div>
-        <div class="kpi-note">MA (38.7%) vs. SD (13.5%)</div>
-      </div>
-      <div class="kpi-card">
-        <div class="kpi-label">Illinois Benchmark</div>
-        <div class="kpi-val" style="color: var(--teal);">22.9%</div>
-        <div class="kpi-note">Local baseline for outreach tracking</div>
-      </div>
-      <div class="kpi-card">
-        <div class="kpi-label">Uninsured Uptake Gap</div>
-        <div class="kpi-val" style="color: var(--amber);">−22.6 pts</div>
-        <div class="kpi-note">Uninsured (3.7%) vs. Medicare (26.3%)</div>
-      </div>
-    </section>
+    <section class="kpi-grid" id="kpiGrid" aria-label="Headline metrics"></section>
 
-    <!-- Paradox Explorer -->
     <section class="card" id="paradox">
       <div class="card-header">
         <div>
           <h2>1. Reveal the Paradox</h2>
           <p class="card-desc">
-            Switch from the single headline average to stratified subgroups. Each bar displays an estimated <strong>95% confidence interval</strong> calculated in the companion Python notebook.
+            Switch from the single headline average to stratified subgroups. Data loads automatically from <code>data/data.json</code>.
           </p>
         </div>
-        <div class="btn-group" role="tablist" aria-label="Stratification views">
+        <div class="btn-group" id="viewButtons" role="tablist" aria-label="Stratification views">
           <button class="btn active" data-view="aggregate">Overall Average</button>
           <button class="btn" data-view="state">By State</button>
-          <button class="btn" data-view="insurance">By Insurance</button>
-          <button class="btn" data-view="age">By Age</button>
+          <button class="btn" data-view="insurance">By Coverage</button>
         </div>
       </div>
 
@@ -413,17 +329,16 @@
       <div class="callout" id="insightCallout"></div>
     </section>
 
-    <!-- Interactive Normal Curve -->
     <section class="card" id="inference">
       <div class="card-header">
         <div>
           <h2>2. Interactive Normal Curve &amp; Two-Proportion z-Test</h2>
           <p class="card-desc">
-            How sure are we that a subgroup gap isn't just random sampling noise? Pick a comparison or drag the slider to inspect the <strong>standard normal distribution</strong> and shaded two-tailed rejection regions (α = 0.05, |z| ≥ 1.96).
+            Inspect the <strong>standard normal distribution</strong> and shaded two-tailed rejection regions (α = 0.05, |z| ≥ 1.96).
           </p>
         </div>
         <div class="btn-group">
-          <button class="btn" data-zpreset="4.0">Moderate Gap (z = 4.0)</button>
+          <button class="btn" data-zpreset="4.0">Strong Evidence (z = 4.0)</button>
           <button class="btn" data-zpreset="2.1">Borderline (z = 2.1)</button>
           <button class="btn" data-zpreset="1.2">Not Sig. (z = 1.2)</button>
         </div>
@@ -442,32 +357,30 @@
       <div class="callout" id="zVerdict"></div>
     </section>
 
-    <!-- Molecular Context -->
     <section class="card" id="biology">
       <h2>3. Why Thresholds Miss People: Molecular Context</h2>
       <p class="card-desc">
-        Screening policy relies on simple numerical cutoffs (ages 50–80, 20+ pack-years), but tumor biology does not operate on a single uniform switch.
+        Screening policy relies on numerical cutoffs, while tumor biology and environmental exposure vary across subgroups.
       </p>
       <div class="two-col">
         <div class="bio-card">
           <div class="bio-tag">Tobacco-Driven Carcinogenesis</div>
           <h3>High Mutational Burden</h3>
-          <p>Prolonged tobacco smoke exposure accumulates heavy somatic mutations across lung tissue, historically motivating the 20+ pack-year USPSTF threshold.</p>
+          <p>Prolonged tobacco smoke exposure accumulates heavy somatic mutations, historically motivating the 20+ pack-year USPSTF threshold.</p>
         </div>
         <div class="bio-card">
           <div class="bio-tag">Non-Smoking Pathways</div>
           <h3>EGFR &amp; Adenocarcinoma</h3>
-          <p>Lung cancers in never-smokers and light smokers frequently arise through distinct driver mutations (such as EGFR) that smoking-only eligibility criteria exclude.</p>
+          <p>Lung cancers in never-smokers and light smokers frequently involve distinct driver mutations (such as EGFR) that smoking-only criteria can miss.</p>
         </div>
         <div class="bio-card">
           <div class="bio-tag">Environmental Exposure</div>
           <h3>Radon Gas DNA Damage</h3>
-          <p>Radon causes alpha-particle DNA damage independent of smoking history and remains a leading environmental cause of lung cancer in never-smokers.</p>
+          <p>Radon causes DNA damage independent of smoking history and remains a leading environmental cause of lung cancer in never-smokers.</p>
         </div>
       </div>
     </section>
 
-    <!-- Comprehension Check -->
     <section class="card">
       <h2>Quick Comprehension Check (Anonymous)</h2>
       <p class="card-desc">Did disaggregating the average change how you view lung cancer screening gaps?</p>
@@ -483,76 +396,46 @@
   <footer>
     <strong>SUBGROUP</strong> · Open-Source Public Health Equity Audit (Phase 1: Lung Cancer · Planned Phase 2: Metabolic Cancers)
     <div class="disclaimer">
-      Educational research tool only — not medical advice or diagnosis. Initial values shown are illustrative public-health benchmarks for template setup; verify and update with your downloaded CDC BRFSS and American Lung Association CSV files via <code>subgroup_analysis.py</code>.
+      Educational research tool only — not medical advice or diagnosis. Update <code>data/data.json</code> from <code>subgroup_analysis.py</code> as you verify CDC BRFSS and American Lung Association tables.
     </div>
   </footer>
 
   <script>
-    // ---------- 1. PARADOX CHART WITH 95% CI LABELS ----------
-    const VIEWS = {
-      aggregate: {
-        labels: ["U.S. Eligible Average"],
-        values: [24.4],
-        ciLow: [23.7],
-        ciHigh: [25.1],
-        colors: ["#1e3a5f"],
-        stats: [
-          { label: "Point Estimate", value: "24.4%" },
-          { label: "95% CI (n = 15,000)", value: "23.7% – 25.1%" },
-          { label: "Stratification", value: "Pooled / Unstratified" }
-        ],
-        insight: "<strong>Aggregate view:</strong> Pooling all eligible adults into one 24.4% number hides sharp policy, insurance, and age disparities. Click a breakdown above to stratify."
-      },
-      state: {
-        labels: ["Massachusetts", "U.S. Average", "Illinois", "South Dakota"],
-        values: [38.7, 24.4, 22.9, 13.5],
-        ciLow: [35.9, 23.7, 20.8, 10.8],
-        ciHigh: [41.5, 25.1, 25.0, 16.2],
-        colors: ["#0f766e", "#64748b", "#1e3a5f", "#be123c"],
-        stats: [
-          { label: "Spread (MA vs. SD)", value: "25.2 percentage pts" },
-          { label: "Two-Prop z-Test", value: "z ≈ 10.97 (p < 0.0001)" },
-          { label: "Illinois 95% CI", value: "20.8% – 25.0%" }
-        ],
-        insight: "<strong>State policy spread:</strong> A 25.2-point gap separates top and bottom states—showing why local outreach and state coverage laws matter far more than the national mean."
-      },
-      insurance: {
-        labels: ["Medicare", "Medicaid Expansion", "Uninsured"],
-        values: [26.3, 18.0, 3.7],
-        ciLow: [25.0, 16.4, 2.5],
-        ciHigh: [27.6, 19.6, 4.9],
-        colors: ["#0f766e", "#1e3a5f", "#be123c"],
-        stats: [
-          { label: "Chi-Square Test", value: "χ² (df = 2), p < 0.0001" },
-          { label: "Medicare vs. Uninsured", value: "+22.6 percentage pts" },
-          { label: "Uninsured 95% CI", value: "2.5% – 4.9%" }
-        ],
-        insight: "<strong>Insurance confounding:</strong> Uninsured eligible adults screen at a tiny fraction of Medicare rates—a stark access barrier masked by national averages."
-      },
-      age: {
-        labels: ["Ages 50–54", "Ages 55–64", "Ages 65–80"],
-        values: [10.5, 22.0, 29.8],
-        ciLow: [9.1, 20.7, 28.4],
-        ciHigh: [11.9, 23.3, 31.2],
-        colors: ["#be123c", "#1e3a5f", "#0f766e"],
-        stats: [
-          { label: "Chi-Square Test", value: "χ² (df = 2), p < 0.0001" },
-          { label: "Youngest vs. Oldest", value: "−19.3 percentage pts" },
-          { label: "Ages 50–54 95% CI", value: "9.1% – 11.9%" }
-        ],
-        insight: "<strong>Age gap:</strong> Newly eligible adults (ages 50–54) lag sharply behind older cohorts, dragging down overall screening progress."
+    const FALLBACK_DATA = {
+      kpis: [
+        { label: "National Eligible Screened", value: "24.4%", note: "CDC BRFSS / ALA benchmark", color: "#1e3a5f" },
+        { label: "State Range Spread", value: "25.2 pts", note: "MA (38.7%) vs. SD (13.5%)", color: "#be123c" },
+        { label: "Illinois Benchmark", value: "22.9%", note: "Local outreach baseline", color: "#0f766e" },
+        { label: "Coverage Gap", value: "+19.0 pts", note: "Public vs. Uninsured", color: "#b45309" }
+      ],
+      views: {
+        aggregate: {
+          labels: ["U.S. Eligible Average"],
+          values: [24.4],
+          ciLow: [23.7],
+          ciHigh: [25.1],
+          colors: ["#1e3a5f"],
+          stats: [
+            { label: "Point Estimate", value: "24.4%" },
+            { label: "95% CI", value: "23.7% – 25.1%" },
+            { label: "View", value: "Pooled Average" }
+          ],
+          insight: "<strong>Aggregate view:</strong> A single national average hides subgroup gaps. Click a breakdown above to stratify."
+        }
       }
     };
 
-    const pCtx = document.getElementById("paradoxChart").getContext("2d");
-    const paradoxChart = new Chart(pCtx, {
+    let siteData = FALLBACK_DATA;
+    let currentView = "aggregate";
+
+    const paradoxChart = new Chart(document.getElementById("paradoxChart").getContext("2d"), {
       type: "bar",
       data: {
-        labels: VIEWS.aggregate.labels,
+        labels: [],
         datasets: [{
           label: "Eligible Adults Screened (%)",
-          data: VIEWS.aggregate.values,
-          backgroundColor: VIEWS.aggregate.colors,
+          data: [],
+          backgroundColor: [],
           borderRadius: 6,
           maxBarThickness: 84
         }]
@@ -565,9 +448,10 @@
           tooltip: {
             callbacks: {
               label: (ctx) => {
-                const view = VIEWS[currentView];
+                const v = siteData.views[currentView];
                 const i = ctx.dataIndex;
-                return `${ctx.parsed.y}%  (95% CI: ${view.ciLow[i]}% – ${view.ciHigh[i]}%)`;
+                const ci = v.ciLow && v.ciHigh ? `  (95% CI: ${v.ciLow[i]}% – ${v.ciHigh[i]}%)` : "";
+                return `${ctx.parsed.y}%${ci}`;
               }
             }
           }
@@ -587,19 +471,43 @@
       }
     });
 
-    let currentView = "aggregate";
+    function renderKPIs(kpis) {
+      document.getElementById("kpiGrid").innerHTML = (kpis || []).map(k => `
+        <div class="kpi-card">
+          <div class="kpi-label">${k.label}</div>
+          <div class="kpi-val" style="color:${k.color || "var(--navy)"}">${k.value}</div>
+          <div class="kpi-note">${k.note || ""}</div>
+        </div>
+      `).join("");
+    }
+
     function renderView(key) {
+      if (!siteData.views[key]) return;
       currentView = key;
-      const v = VIEWS[key];
+      const v = siteData.views[key];
       paradoxChart.data.labels = v.labels;
       paradoxChart.data.datasets[0].data = v.values;
       paradoxChart.data.datasets[0].backgroundColor = v.colors;
       paradoxChart.update();
 
-      document.getElementById("statStrip").innerHTML = v.stats.map(s =>
+      document.getElementById("statStrip").innerHTML = (v.stats || []).map(s =>
         `<div><div class="stat-item-label">${s.label}</div><div class="stat-item-value">${s.value}</div></div>`
       ).join("");
-      document.getElementById("insightCallout").innerHTML = v.insight;
+      document.getElementById("insightCallout").innerHTML = v.insight || "";
+    }
+
+    async function loadDataJson() {
+      try {
+        const res = await fetch("data/data.json", { cache: "no-store" });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        siteData = await res.json();
+      } catch (err) {
+        console.warn("Using fallback data (normal when opened via file://):", err);
+        siteData = FALLBACK_DATA;
+      }
+      renderKPIs(siteData.kpis);
+      const firstKey = siteData.views.aggregate ? "aggregate" : Object.keys(siteData.views)[0];
+      renderView(firstKey);
     }
 
     document.querySelectorAll("[data-view]").forEach(btn => {
@@ -609,13 +517,11 @@
         renderView(btn.dataset.view);
       });
     });
-    renderView("aggregate");
 
-    // ---------- 2. INTERACTIVE NORMAL CURVE ----------
+    // Normal curve
     function normalPdf(x) {
       return Math.exp(-0.5 * x * x) / Math.sqrt(2 * Math.PI);
     }
-    // Approximation of standard normal CDF
     function normalCdf(x) {
       const t = 1 / (1 + 0.2316419 * Math.abs(x));
       const d = 0.3989423 * Math.exp(-x * x / 2);
@@ -626,8 +532,7 @@
     const xs = [];
     for (let x = -4.5; x <= 4.501; x += 0.1) xs.push(Number(x.toFixed(1)));
 
-    const nCtx = document.getElementById("normalChart").getContext("2d");
-    const normalChart = new Chart(nCtx, {
+    const normalChart = new Chart(document.getElementById("normalChart").getContext("2d"), {
       type: "line",
       data: {
         labels: xs,
@@ -657,15 +562,8 @@
         maintainAspectRatio: false,
         plugins: { legend: { display: false } },
         scales: {
-          x: {
-            grid: { display: false },
-            ticks: { color: "#64748b", maxTicksLimit: 9 }
-          },
-          y: {
-            display: false,
-            min: 0,
-            max: 0.44
-          }
+          x: { grid: { display: false }, ticks: { color: "#64748b", maxTicksLimit: 9 } },
+          y: { display: false, min: 0, max: 0.44 }
         }
       }
     });
@@ -676,15 +574,14 @@
       const pVal = 2 * (1 - normalCdf(z));
       document.getElementById("zDisplay").textContent = z.toFixed(2);
       document.getElementById("pDisplay").textContent = pVal < 0.0001 ? "p < 0.0001" : `p = ${pVal.toFixed(4)}`;
-
       normalChart.data.datasets[1].data = xs.map(x => Math.abs(x) >= z ? normalPdf(x) : null);
       normalChart.update();
 
       const verdict = document.getElementById("zVerdict");
       if (z >= 1.96) {
-        verdict.innerHTML = `<strong>Statistically significant (α = 0.05):</strong> An observed |z| = ${z.toFixed(2)} falls beyond the critical value ±1.96. We reject the null hypothesis of equal screening rates between subgroups.`;
+        verdict.innerHTML = `<strong>Statistically significant (α = 0.05):</strong> |z| = ${z.toFixed(2)} exceeds ±1.96, providing evidence against equal screening rates between groups.`;
       } else {
-        verdict.innerHTML = `<strong>Not statistically significant (α = 0.05):</strong> An observed |z| = ${z.toFixed(2)} sits inside ±1.96. We fail to reject the null hypothesis—this difference could reasonably occur from random sampling variation.`;
+        verdict.innerHTML = `<strong>Not statistically significant (α = 0.05):</strong> |z| = ${z.toFixed(2)} is within ±1.96, consistent with random sampling variation.`;
       }
     }
 
@@ -697,7 +594,6 @@
     });
     updateNormal(2.8);
 
-    // ---------- 3. COMPREHENSION POLL ----------
     document.querySelectorAll(".poll-opt").forEach(btn => {
       btn.addEventListener("click", () => {
         const msg = {
@@ -708,6 +604,8 @@
         document.getElementById("poll-feedback").textContent = msg[btn.dataset.ans];
       });
     });
+
+    loadDataJson();
   </script>
 </body>
 </html>
