@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SUBGROUP — Screening Uptake Breakdown &amp; Gap Reporting</title>
+  <meta name="description" content="Disaggregating lung cancer screening averages to expose hidden gaps by policy, age, insurance status, and molecular risk." />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <style>
+    :root {
+      --bg: #0b1020;
+      --card: #131b31;
+      --border: #243050;
+      --text: #eef2ff;
+      --muted: #9aa7c7;
+      --accent: #38bdf8;
+      --accent-2: #a78bfa;
+      --warn: #fb7185;
+      --good: #34d399;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 2rem 1rem 4rem;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    header {
+      margin-bottom: 2rem;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 1.5rem;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+      margin-bottom: 0.75rem;
+    }
+
+    h1 {
+      font-size: clamp(2rem, 5vw, 3rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.35rem;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 1.05rem;
+      max-width: 68ch;
+    }
+
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1rem;
+      margin: 1.75rem 0;
+    }
+
+    .stat-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.1rem 1.25rem;
+    }
+
+    .stat-label {
+      color: var(--muted);
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .stat-value {
+      font-size: 1.9rem;
+      font-weight: 800;
+      margin-top: 0.2rem;
+    }
+
+    .stat-note {
+      color: var(--muted);
+      font-size: 0.82rem;
+      margin-top: 0.2rem;
+    }
+
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .panel h2 {
+      font-size: 1.25rem;
+      margin-bottom: 0.35rem;
+    }
+
+    .panel-desc {
+      color: var(--muted);
+      font-size: 0.92rem;
+      margin-bottom: 1.2rem;
+    }
+
+    .toggle-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .toggle-btn {
+      background: transparent;
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.5rem 0.9rem;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .toggle-btn:hover {
+      border-color: var(--accent);
+      color: var(--text);
+    }
+
+    .toggle-btn.active {
+      background: var(--accent);
+      color: #06101f;
+      border-color: var(--accent);
+    }
+
+    .chart-wrap {
+      position: relative;
+      height: 320px;
+      width: 100%;
+    }
+
+    .insight-box {
+      margin-top: 1.2rem;
+      padding: 0.95rem 1.1rem;
+      border-left: 3px solid var(--accent-2);
+      background: rgba(167, 139, 250, 0.08);
+      border-radius: 0 8px 8px 0;
+      font-size: 0.92rem;
+    }
+
+    .bio-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+
+    .bio-card {
+      background: rgba(11, 16, 32, 0.65);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1rem;
+    }
+
+    .bio-card h3 {
+      font-size: 0.98rem;
+      color: var(--accent);
+      margin-bottom: 0.35rem;
+    }
+
+    .bio-card p {
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    .poll-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-top: 0.75rem;
+    }
+
+    .poll-btn {
+      background: rgba(56, 189, 248, 0.1);
+      color: var(--text);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      border-radius: 8px;
+      padding: 0.5rem 1rem;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+
+    .poll-btn:hover {
+      background: rgba(56, 189, 248, 0.22);
+    }
+
+    #poll-feedback {
+      margin-top: 0.75rem;
+      font-size: 0.9rem;
+      color: var(--good);
+    }
+
+    footer {
+      margin-top: 2rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.82rem;
+    }
+
+    .disclaimer {
+      margin-top: 0.5rem;
+      font-style: italic;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <span class="badge">ALCSI 2027 · Lung Cancer Edition</span>
+      <h1>SUBGROUP</h1>
+      <p class="subtitle">
+        <strong>Screening Uptake Breakdown &amp; Gap Reporting for Underserved Populations.</strong>
+        Headline averages can hide major screening disparities. Toggle the views below to disaggregate the numbers by state policy, age, and insurance status.
+      </p>
+    </header>
+
+    <section class="stats-row" aria-label="Headline screening metrics">
+      <div class="stat-card">
+        <div class="stat-label">National Eligible Screened</div>
+        <div class="stat-value" style="color: var(--accent);">24.4%</div>
+        <div class="stat-note">Placeholder · replace with verified CSV value</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Highest vs. Lowest State</div>
+        <div class="stat-value" style="color: var(--good);">38.7% <span style="font-size:1rem;color:var(--muted);">vs</span> <span style="color:var(--warn);">13.5%</span></div>
+        <div class="stat-note">MA vs. SD example spread (25.2 pt gap)</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Illinois Screening Rate</div>
+        <div class="stat-value" style="color: var(--accent-2);">22.9%</div>
+        <div class="stat-note">Sample local benchmark for outreach</div>
+      </div>
+    </section>
+
+    <section class="panel" aria-label="Interactive disaggregation explorer">
+      <h2>Reveal the Paradox: Aggregate vs. Subgroup</h2>
+      <p class="panel-desc">
+        Start with the single national headline average, then break it down to see where policy and access gaps emerge.
+        <em>(Replace the sample data arrays in the script with your cleaned CDC BRFSS / ALA dataset.)</em>
+      </p>
+
+      <div class="toggle-group" role="tablist" aria-label="Breakdown views">
+        <button class="toggle-btn active" data-view="aggregate">Overall Average</button>
+        <button class="toggle-btn" data-view="state">By State Benchmark</button>
+        <button class="toggle-btn" data-view="insurance">By Insurance / Access</button>
+        <button class="toggle-btn" data-view="age">By Age Bracket</button>
+      </div>
+
+      <div class="chart-wrap">
+        <canvas id="subgroupChart"></canvas>
+      </div>
+
+      <div class="insight-box" id="insightBox">
+        <strong>Aggregate view:</strong> Looking only at the 24.4% national average makes screening uptake look uniform. Click any breakdown button above to uncover who is actually being missed.
+      </div>
+    </section>
+
+    <section class="panel" aria-label="Molecular biology context">
+      <h2>Why Cutoffs Matter: Molecular Context</h2>
+      <p class="panel-desc">
+        Statistical screening thresholds don't always align with underlying tumor biology across different groups.
+      </p>
+      <div class="bio-grid">
+        <div class="bio-card">
+          <h3>Tobacco-Linked Pathways</h3>
+          <p>Heavy tobacco exposure drives high mutational burden, historically shaping the 20+ pack-year cutoff used in USPSTF low-dose CT guidelines.</p>
+        </div>
+        <div class="bio-card">
+          <h3>EGFR &amp; Non-Smoking Pathways</h3>
+          <p>Adenocarcinomas in never-smokers and light smokers frequently involve different driver mutations (such as EGFR) that smoking-only criteria can miss.</p>
+        </div>
+        <div class="bio-card">
+          <h3>Radon &amp; Environmental Risk</h3>
+          <p>Radon gas causes DNA damage independent of smoking history and remains a leading environmental cause of lung cancer in never-smokers.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel" aria-label="Quick comprehension check">
+      <h2>Quick Check (Anonymous)</h2>
+      <p class="panel-desc">Did breaking down the national average change what you thought about lung cancer screening gaps?</p>
+      <div class="poll-buttons">
+        <button class="poll-btn" data-answer="yes">Yes — I didn't realize the gaps were this wide</button>
+        <button class="poll-btn" data-answer="somewhat">Somewhat — good reminder to check subgroups</button>
+        <button class="poll-btn" data-answer="knew">I already knew about these gaps</button>
+      </div>
+      <div id="poll-feedback" role="status" aria-live="polite"></div>
+    </section>
+
+    <footer>
+      <div><strong>SUBGROUP</strong> · Open-Source Public Health Equity Project (Phase 1: Lung Cancer · Future: Metabolic Cancers)</div>
+      <div class="disclaimer">
+        Educational visualization only — not medical advice or diagnosis. Data values shown in this starter template are illustrative placeholders to be updated with verified CDC BRFSS and American Lung Association sources. Always consult a qualified healthcare professional about screening eligibility.
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    // Replace these illustrative arrays with values from your Python/AP Stats notebook CSVs
+    const VIEWS = {
+      aggregate: {
+        labels: ["U.S. Eligible Adult Average"],
+        values: [24.4],
+        colors: ["#38bdf8"],
+        insight: "<strong>Aggregate view:</strong> Looking only at the 24.4% national average makes screening uptake look uniform. Click any breakdown button above to uncover who is actually being missed."
+      },
+      state: {
+        labels: ["Massachusetts (Top)", "U.S. Average", "Illinois", "South Dakota (Lowest)"],
+        values: [38.7, 24.4, 22.9, 13.5],
+        colors: ["#34d399", "#38bdf8", "#a78bfa", "#fb7185"],
+        insight: "<strong>State policy spread:</strong> A 25.2-percentage-point gap separates the highest and lowest states—showing how state infrastructure, awareness, and coverage shape real-world uptake."
+      },
+      insurance: {
+        labels: ["Medicare", "Medicaid Expansion (Illustrative)", "Uninsured"],
+        values: [26.3, 18.0, 3.7],
+        colors: ["#34d399", "#38bdf8", "#fb7185"],
+        insight: "<strong>Insurance &amp; access gap:</strong> Uninsured eligible adults show drastically lower screening rates than Medicare-covered adults. Plug in your stratified CDC BRFSS chi-square / z-test p-value here."
+      },
+      age: {
+        labels: ["Ages 50–54 (Newly Eligible)", "Ages 55–64", "Ages 65–80"],
+        values: [10.5, 22.0, 29.8],
+        colors: ["#fb7185", "#a78bfa", "#34d399"],
+        insight: "<strong>Age confounding:</strong> Newly eligible adults (ages 50–54) lag far behind older groups—pulling down overall progress and creating an easy target for targeted outreach."
+      }
+    };
+
+    const ctx = document.getElementById("subgroupChart").getContext("2d");
+    const insightBox = document.getElementById("insightBox");
+
+    const chart = new Chart(ctx, {
+      type: "bar",
+      data: {
+        labels: VIEWS.aggregate.labels,
+        datasets: [{
+          label: "Eligible Adults Screened (%)",
+          data: VIEWS.aggregate.values,
+          backgroundColor: VIEWS.aggregate.colors,
+          borderRadius: 8,
+          maxBarThickness: 72
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: { display: false },
+          tooltip: {
+            callbacks: {
+              label: (item) => `${item.parsed.y}% screened`
+            }
+          }
+        },
+        scales: {
+          y: {
+            beginAtZero: true,
+            max: 45,
+            grid: { color: "rgba(154, 167, 199, 0.12)" },
+            ticks: { color: "#9aa7c7", callback: (v) => `${v}%` }
+          },
+          x: {
+            grid: { display: false },
+            ticks: { color: "#eef2ff", font: { weight: "600" } }
+          }
+        }
+      }
+    });
+
+    document.querySelectorAll(".toggle-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".toggle-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+
+        const view = VIEWS[btn.dataset.view];
+        chart.data.labels = view.labels;
+        chart.data.datasets[0].data = view.values;
+        chart.data.datasets[0].backgroundColor = view.colors;
+        chart.update();
+
+        insightBox.innerHTML = view.insight;
+      });
+    });
+
+    document.querySelectorAll(".poll-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const key = btn.dataset.answer;
+        const msg = {
+          yes: "Thanks for responding! That exact surprise is why disaggregating averages matters in public health.",
+          somewhat: "Thanks for responding! Checking subgroups helps turn broad policies into targeted action.",
+          knew: "Thanks for responding! You can fork this repo on GitHub to plug in your own state or disease data."
+        };
+        document.getElementById("poll-feedback").textContent = msg[key];
+      });
+    });
+  </script>
+</body>
+</html>
