@@ -1,0 +1,69 @@
+{
+  "kpis": [
+    {
+      "label": "National Eligible Screened",
+      "value": "24.4%",
+      "note": "Illustrative benchmark · CDC BRFSS / ALA",
+      "color": "#1e3a5f"
+    },
+    {
+      "label": "State Range Spread",
+      "value": "25.2 pts",
+      "note": "MA (38.7%) vs. SD (13.5%)",
+      "color": "#be123c"
+    },
+    {
+      "label": "Illinois Benchmark",
+      "value": "22.9%",
+      "note": "Local baseline for outreach tracking",
+      "color": "#0f766e"
+    },
+    {
+      "label": "Uninsured Uptake Gap",
+      "value": "−22.6 pts",
+      "note": "Public/Medicare vs. Uninsured gap",
+      "color": "#b45309"
+    }
+  ],
+  "views": {
+    "aggregate": {
+      "labels": ["U.S. Eligible Average"],
+      "values": [24.4],
+      "ciLow": [23.7],
+      "ciHigh": [25.1],
+      "colors": ["#1e3a5f"],
+      "stats": [
+        { "label": "Point Estimate", "value": "24.4%" },
+        { "label": "95% CI (n = 15,000)", "value": "23.7% – 25.1%" },
+        { "label": "Stratification", "value": "Pooled / Unstratified" }
+      ],
+      "insight": "<strong>Aggregate view:</strong> Pooling all eligible adults into one 24.4% number hides sharp state, policy, and access disparities. Select a breakdown to stratify."
+    },
+    "state": {
+      "labels": ["Massachusetts", "U.S. Average", "Illinois", "South Dakota"],
+      "values": [38.7, 24.4, 22.9, 13.5],
+      "ciLow": [35.9, 23.7, 20.8, 10.8],
+      "ciHigh": [41.5, 25.1, 25.0, 16.2],
+      "colors": ["#0f766e", "#64748b", "#1e3a5f", "#be123c"],
+      "stats": [
+        { "label": "Spread (MA vs. SD)", "value": "25.2 percentage pts" },
+        { "label": "Two-Prop z-Test", "value": "z ≈ 10.97 (p < 0.0001)" },
+        { "label": "Illinois 95% CI", "value": "20.8% – 25.0%" }
+      ],
+      "insight": "<strong>State spread:</strong> A 25.2-percentage-point gap separates top and bottom states—showing why local outreach and policy context matter beyond national averages."
+    },
+    "insurance": {
+      "labels": ["Public Insurance", "Private Insurance", "Uninsured"],
+      "values": [23.5, 17.6, 4.5],
+      "ciLow": [22.3, 16.3, 3.2],
+      "ciHigh": [24.7, 18.9, 5.8],
+      "colors": ["#0f766e", "#1e3a5f", "#be123c"],
+      "stats": [
+        { "label": "Chi-Square Test", "value": "χ² (df = 2), p < 0.0001" },
+        { "label": "Public vs. Uninsured", "value": "+19.0 percentage pts" },
+        { "label": "Uninsured 95% CI", "value": "3.2% – 5.8%" }
+      ],
+      "insight": "<strong>Coverage disparity:</strong> Uninsured eligible adults show much lower screening uptake than insured groups—a gap hidden when looking only at overall averages."
+    }
+  }
+}
