@@ -32,12 +32,33 @@
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
+    html { scroll-behavior: smooth; }
+
     body {
       font-family: var(--sans);
       background: var(--bg);
       color: var(--ink);
       line-height: 1.62;
       -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    /* Reading progress bar */
+    .progress-track {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 3px;
+      background: transparent;
+      z-index: 50;
+      pointer-events: none;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--navy), var(--teal));
+      transition: width 0.08s linear;
     }
 
     /* Subtle editorial grid background at top */
@@ -51,7 +72,7 @@
 
     .topbar {
       border-bottom: 1px solid var(--border);
-      background: rgba(255, 255, 255, 0.9);
+      background: rgba(255, 255, 255, 0.92);
       backdrop-filter: blur(8px);
       position: sticky;
       top: 0;
@@ -80,7 +101,10 @@
       width: 18px;
       height: 18px;
       display: inline-block;
+      transition: transform 0.25s ease;
     }
+    .brand:hover .brand-mark { transform: scale(1.08); }
+
     .nav-links {
       display: flex;
       gap: 1.25rem;
@@ -90,8 +114,22 @@
     .nav-links a {
       color: var(--ink-soft);
       text-decoration: none;
+      position: relative;
+      padding-bottom: 2px;
+      transition: color 0.18s ease;
+    }
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 0;
+      height: 1.5px;
+      background: var(--teal);
+      transition: width 0.22s ease;
     }
     .nav-links a:hover { color: var(--navy); }
+    .nav-links a:hover::after { width: 100%; }
 
     .container {
       max-width: 1100px;
@@ -109,6 +147,19 @@
       gap: 2.5rem;
       align-items: center;
     }
+    .hero-copy > * {
+      opacity: 0;
+      transform: translateY(14px);
+      animation: heroRise 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .hero-copy > *:nth-child(2) { animation-delay: 0.08s; }
+    .hero-copy > *:nth-child(3) { animation-delay: 0.16s; }
+    .hero-copy > *:nth-child(4) { animation-delay: 0.24s; }
+
+    @keyframes heroRise {
+      to { opacity: 1; transform: translateY(0); }
+    }
+
     .kicker {
       font-family: var(--mono);
       font-size: 0.74rem;
@@ -158,6 +209,16 @@
       border: 1px solid var(--border);
       border-radius: 6px;
       padding: 1.25rem;
+      transition: transform 0.35s ease, box-shadow 0.35s ease;
+      animation: gentleFloat 6s ease-in-out infinite;
+    }
+    .hero-graphic:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 28px rgba(20, 25, 32, 0.07);
+    }
+    @keyframes gentleFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-5px); }
     }
     .graphic-caption {
       font-family: var(--mono);
@@ -182,7 +243,9 @@
     .kpi-card {
       padding: 1.2rem 1.35rem;
       border-right: 1px solid var(--border);
+      transition: background-color 0.2s ease, transform 0.2s ease;
     }
+    .kpi-card:hover { background: var(--surface-tint); }
     .kpi-card:last-child { border-right: none; }
     .kpi-label {
       font-family: var(--mono);
@@ -202,14 +265,27 @@
     }
     .kpi-note { font-size: 0.8rem; color: var(--ink-soft); }
 
-    /* Sections */
+    /* Sections + Scroll Reveal */
     .section {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 6px;
       padding: 2rem;
       margin-bottom: 1.75rem;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+                  box-shadow 0.25s ease;
     }
+    .section.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .section:hover {
+      box-shadow: 0 10px 26px rgba(20, 25, 32, 0.045);
+    }
+
     .section-num {
       font-family: var(--mono);
       font-size: 0.74rem;
@@ -255,9 +331,14 @@
       background: var(--bg);
       color: var(--ink-soft);
       cursor: pointer;
-      transition: all 0.14s ease;
+      transition: transform 0.14s ease, background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease;
     }
-    .btn:hover { border-color: var(--navy); color: var(--navy); }
+    .btn:hover {
+      border-color: var(--navy);
+      color: var(--navy);
+      transform: translateY(-1px);
+    }
+    .btn:active { transform: translateY(0); }
     .btn.active {
       background: var(--navy);
       color: #ffffff;
@@ -299,6 +380,7 @@
       background: var(--teal-soft);
       font-size: 0.91rem;
       color: var(--ink);
+      transition: background-color 0.25s ease;
     }
 
     /* Slider rows */
@@ -339,6 +421,12 @@
       background: var(--bg);
       border-radius: 4px;
       padding: 1.25rem;
+      transition: transform 0.22s ease, border-color 0.22s ease, background-color 0.22s ease;
+    }
+    .pillar:hover {
+      transform: translateY(-3px);
+      border-color: var(--navy);
+      background: var(--surface);
     }
     .pillar-num {
       font-family: var(--mono);
@@ -354,10 +442,7 @@
       margin-bottom: 0.45rem;
       color: var(--ink);
     }
-    .pillar p {
-      font-size: 0.89rem;
-      color: var(--ink-soft);
-    }
+    .pillar p { font-size: 0.89rem; color: var(--ink-soft); }
 
     /* Timeline strip */
     .timeline {
@@ -385,8 +470,10 @@
     }
     .bio-card {
       border-top: 3px solid var(--navy);
-      padding-top: 0.9rem;
+      padding: 0.9rem 0.5rem 0.25rem;
+      transition: transform 0.22s ease;
     }
+    .bio-card:hover { transform: translateY(-3px); }
     .bio-card.alt { border-top-color: var(--teal); }
     .bio-card.env { border-top-color: var(--crimson); }
     .bio-tag {
@@ -430,6 +517,16 @@
       border-radius: 3px;
     }
 
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .hero-copy > *, .hero-graphic, .section, .pillar, .bio-card, .btn {
+        animation: none !important;
+        transition: none !important;
+        opacity: 1 !important;
+        transform: none !important;
+      }
+    }
+
     @media (max-width: 820px) {
       .hero { grid-template-columns: 1fr; padding-top: 2rem; }
       .kpi-card { border-right: none; border-bottom: 1px solid var(--border); }
@@ -440,6 +537,10 @@
   </style>
 </head>
 <body>
+
+  <div class="progress-track" aria-hidden="true">
+    <div class="progress-fill" id="progressFill"></div>
+  </div>
 
   <nav class="topbar">
     <div class="topbar-inner">
@@ -463,7 +564,7 @@
 
   <div class="masthead-wrap">
     <header class="hero">
-      <div>
+      <div class="hero-copy">
         <div class="kicker">ALCSI 2027 · Open-Source Equity Audit</div>
         <h1>Averages flatten the gap. Subgroups reveal it.</h1>
         <p class="hero-sub">
@@ -476,15 +577,12 @@
         </div>
       </div>
 
-      <!-- Editorial SVG Data Art -->
       <figure class="hero-graphic" aria-label="Abstract comparison of a single average line versus stratified subgroup distributions">
         <svg viewBox="0 0 320 175" width="100%" height="auto" role="img">
           <line x1="20" y1="88" x2="300" y2="88" stroke="#16324f" stroke-width="1.5" stroke-dasharray="5 4"/>
           <text x="22" y="80" font-family="IBM Plex Mono, monospace" font-size="9" fill="#16324f">POOLED AVG (24.4%)</text>
-          <!-- High subgroup curve -->
           <path d="M 140 150 Q 215 150 230 35 Q 245 150 310 150" fill="rgba(11,110,102,0.14)" stroke="#0b6e66" stroke-width="2"/>
           <text x="200" y="25" font-family="IBM Plex Mono, monospace" font-size="9" fill="#0b6e66">MA / INSURED</text>
-          <!-- Low subgroup curve -->
           <path d="M 10 150 Q 65 150 85 52 Q 105 150 180 150" fill="rgba(180,35,60,0.14)" stroke="#b4233c" stroke-width="2"/>
           <text x="45" y="42" font-family="IBM Plex Mono, monospace" font-size="9" fill="#b4233c">UNINSURED / LOW</text>
           <line x1="12" y1="150" x2="308" y2="150" stroke="#c7c1b3" stroke-width="1"/>
@@ -500,7 +598,6 @@
   <main class="container">
     <section class="kpi-grid" id="kpiGrid" aria-label="Headline metrics"></section>
 
-    <!-- 01 Paradox Explorer -->
     <section class="section" id="paradox">
       <div class="section-header">
         <div>
@@ -525,7 +622,6 @@
       <div class="callout" id="insightCallout"></div>
     </section>
 
-    <!-- 02 Proposed Solution -->
     <section class="section" id="solution">
       <div class="section-num">Section 02 · Proposed ALCSI Solution</div>
       <h2>From Hidden Averages to Targeted Action</h2>
@@ -571,7 +667,6 @@
       </div>
     </section>
 
-    <!-- 03 Interactive Normal Curve -->
     <section class="section" id="inference">
       <div class="section-header">
         <div>
@@ -609,7 +704,6 @@
       <div class="callout" id="zVerdict"></div>
     </section>
 
-    <!-- 04 Interactive Simpson's Paradox Simulator -->
     <section class="section" id="simulator">
       <div class="section-num">Section 04 · Interactive Bias Lab</div>
       <h2>How One Average Hides Two Different Realities</h2>
@@ -638,7 +732,6 @@
       <div class="stat-strip" id="simStats"></div>
     </section>
 
-    <!-- 05 Molecular Context -->
     <section class="section" id="biology">
       <div class="section-num">Section 05 · Biological Context</div>
       <h2>Why Numerical Cutoffs Miss High-Risk People</h2>
@@ -664,7 +757,6 @@
       </div>
     </section>
 
-    <!-- Poll -->
     <section class="section">
       <div class="section-num">Metric Collection · Anonymous</div>
       <h2>Quick Comprehension Check</h2>
@@ -684,6 +776,26 @@
   </footer>
 
   <script>
+    // ---------- READING PROGRESS BAR ----------
+    const progressFill = document.getElementById("progressFill");
+    window.addEventListener("scroll", () => {
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = docHeight > 0 ? Math.min(100, Math.max(0, (window.scrollY / docHeight) * 100)) : 0;
+      progressFill.style.width = `${pct}%`;
+    }, { passive: true });
+
+    // ---------- SCROLL REVEAL OBSERVER ----------
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-visible");
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.08, rootMargin: "0px 0px -30px 0px" });
+
+    document.querySelectorAll(".section").forEach(sec => revealObserver.observe(sec));
+
     // ---------- FALLBACK DATA (used if opened locally via file://) ----------
     const FALLBACK_DATA = {
       kpis: [
@@ -712,7 +824,6 @@
     let siteData = FALLBACK_DATA;
     let currentView = "aggregate";
 
-    // Horizontal dashed reference line plugin (24.4% national benchmark)
     const benchmarkLinePlugin = {
       id: "benchmarkLine",
       afterDatasetsDraw(chart) {
@@ -749,6 +860,7 @@
       options: {
         responsive: true,
         maintainAspectRatio: false,
+        animation: { duration: 550, easing: "easeOutQuart" },
         plugins: {
           legend: { display: false },
           tooltip: {
@@ -778,14 +890,52 @@
       plugins: [benchmarkLinePlugin]
     });
 
+    function animateKpiValues() {
+      document.querySelectorAll(".kpi-val[data-target]").forEach(el => {
+        const target = parseFloat(el.dataset.target);
+        const prefix = el.dataset.prefix || "";
+        const suffix = el.dataset.suffix || "";
+        const decimals = Number(el.dataset.decimals || 0);
+        const duration = 700;
+        const start = performance.now();
+
+        function step(now) {
+          const p = Math.min(1, (now - start) / duration);
+          const eased = 1 - Math.pow(1 - p, 3);
+          const cur = (target * eased).toFixed(decimals);
+          el.textContent = `${prefix}${cur}${suffix}`;
+          if (p < 1) requestAnimationFrame(step);
+        }
+        requestAnimationFrame(step);
+      });
+    }
+
     function renderKPIs(kpis) {
-      document.getElementById("kpiGrid").innerHTML = (kpis || []).map(k => `
-        <div class="kpi-card">
-          <div class="kpi-label">${k.label}</div>
-          <div class="kpi-val" style="color:${k.color || "var(--navy)"}">${k.value}</div>
-          <div class="kpi-note">${k.note || ""}</div>
-        </div>
-      `).join("");
+      document.getElementById("kpiGrid").innerHTML = (kpis || []).map(k => {
+        const raw = String(k.value || "").trim();
+        const match = raw.match(/^([+\-−]?)\s*(\d+(?:\.\d+)?)\s*(.*)$/);
+        if (match) {
+          const sign = match[1] === "−" ? "−" : match[1];
+          const num = parseFloat(match[2]);
+          const suffix = match[3] ? ` ${match[3]}` : "";
+          const dec = match[2].includes(".") ? match[2].split(".")[1].length : 0;
+          return `
+            <div class="kpi-card">
+              <div class="kpi-label">${k.label}</div>
+              <div class="kpi-val" style="color:${k.color || "var(--navy)"}" data-target="${num}" data-prefix="${sign}" data-suffix="${suffix}" data-decimals="${dec}">${raw}</div>
+              <div class="kpi-note">${k.note || ""}</div>
+            </div>
+          `;
+        }
+        return `
+          <div class="kpi-card">
+            <div class="kpi-label">${k.label}</div>
+            <div class="kpi-val" style="color:${k.color || "var(--navy)"}">${raw}</div>
+            <div class="kpi-note">${k.note || ""}</div>
+          </div>
+        `;
+      }).join("");
+      animateKpiValues();
     }
 
     function renderView(key) {
@@ -824,7 +974,7 @@
       });
     });
 
-    // ---------- NORMAL CURVE WITH ±1.96 CRITICAL LINES ----------
+    // ---------- NORMAL CURVE ----------
     function normalPdf(x) { return Math.exp(-0.5 * x * x) / Math.sqrt(2 * Math.PI); }
     function normalCdf(x) {
       const t = 1 / (1 + 0.2316419 * Math.abs(x));
@@ -888,6 +1038,7 @@
       options: {
         responsive: true,
         maintainAspectRatio: false,
+        animation: { duration: 220 },
         plugins: { legend: { display: false } },
         scales: {
           x: { grid: { display: false }, ticks: { color: "#667080", font: { family: "IBM Plex Mono" }, maxTicksLimit: 9 } },
@@ -904,7 +1055,7 @@
       document.getElementById("zDisplay").textContent = z.toFixed(2);
       document.getElementById("pDisplay").textContent = pVal < 0.0001 ? "p < 0.0001" : `p = ${pVal.toFixed(4)}`;
       normalChart.data.datasets[1].data = xs.map(x => Math.abs(x) >= z ? normalPdf(x) : null);
-      normalChart.update();
+      normalChart.update("none");
 
       const verdict = document.getElementById("zVerdict");
       if (z >= 1.96) {
@@ -923,7 +1074,7 @@
     });
     updateNormal(2.8);
 
-    // ---------- SIMPSON'S PARADOX / BIAS SIMULATOR ----------
+    // ---------- SIMPSON'S PARADOX SIMULATOR ----------
     const simChart = new Chart(document.getElementById("simChart").getContext("2d"), {
       type: "bar",
       data: {
@@ -939,6 +1090,7 @@
         indexAxis: "y",
         responsive: true,
         maintainAspectRatio: false,
+        animation: { duration: 180 },
         plugins: { legend: { display: false } },
         scales: {
           x: { beginAtZero: true, max: 55, grid: { color: "#e6e2d8" }, ticks: { color: "#667080", font: { family: "IBM Plex Mono" }, callback: v => `${v}%` } },
@@ -959,7 +1111,7 @@
       document.getElementById("lowShareVal").textContent = `${Math.round(share * 100)}%`;
 
       simChart.data.datasets[0].data = [high, Number(pooled.toFixed(1)), low];
-      simChart.update();
+      simChart.update("none");
 
       document.getElementById("simStats").innerHTML = `
         <div><div class="stat-item-label">Pooled Headline Avg</div><div class="stat-item-value">${pooled.toFixed(1)}%</div></div>
