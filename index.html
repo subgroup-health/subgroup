@@ -11,20 +11,20 @@
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
   <style>
     :root {
-      --bg: #f6f5f1;
+      --bg: #f4f1fa;
       --surface: #ffffff;
-      --surface-tint: #efede6;
-      --border: #ddd9ce;
-      --border-strong: #c7c1b3;
-      --ink: #141920;
-      --ink-soft: #434c59;
-      --ink-muted: #667080;
-      --navy: #16324f;
-      --teal: #0b6e66;
-      --teal-soft: #e0f2f1;
-      --crimson: #b4233c;
-      --crimson-soft: #fde8ec;
-      --amber: #a15207;
+      --surface-tint: #ebe6f5;
+      --border: #d9d2e8;
+      --border-strong: #c2b8d8;
+      --ink: #1e213b;
+      --ink-soft: #43486e;
+      --ink-muted: #676d96;
+      --navy: #343966;
+      --teal: #574b90;
+      --teal-soft: #ede9f8;
+      --crimson: #8e3b6e;
+      --crimson-soft: #f9e8f2;
+      --amber: #6d599c;
       --mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
       --serif: "Newsreader", Georgia, serif;
       --sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
@@ -64,8 +64,8 @@
     /* Subtle editorial grid background at top */
     .masthead-wrap {
       background:
-        linear-gradient(to right, rgba(22, 50, 79, 0.04) 1px, transparent 1px) 0 0 / 32px 32px,
-        linear-gradient(to bottom, rgba(22, 50, 79, 0.04) 1px, transparent 1px) 0 0 / 32px 32px,
+        linear-gradient(to right, rgba(52, 57, 102, 0.05) 1px, transparent 1px) 0 0 / 32px 32px,
+        linear-gradient(to bottom, rgba(52, 57, 102, 0.05) 1px, transparent 1px) 0 0 / 32px 32px,
         var(--surface);
       border-bottom: 1px solid var(--border);
     }
@@ -81,7 +81,7 @@
     .topbar-inner {
       max-width: 1100px;
       margin: 0 auto;
-      padding: 0.75rem 1.25rem;
+      padding: 0.7rem 1.25rem;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -95,15 +95,17 @@
       color: var(--navy);
       display: flex;
       align-items: center;
-      gap: 0.55rem;
+      gap: 0.6rem;
     }
-    .brand-mark {
-      width: 18px;
-      height: 18px;
-      display: inline-block;
+    .brand-logo {
+      width: 30px;
+      height: 30px;
+      object-fit: cover;
+      border-radius: 6px;
+      border: 1px solid var(--border);
       transition: transform 0.25s ease;
     }
-    .brand:hover .brand-mark { transform: scale(1.08); }
+    .brand:hover .brand-logo { transform: scale(1.06); }
 
     .nav-links {
       display: flex;
@@ -217,7 +219,7 @@
     }
     .action-btn:hover {
       transform: translateY(-2px);
-      box-shadow: 0 6px 16px rgba(20, 25, 32, 0.08);
+      box-shadow: 0 6px 16px rgba(52, 57, 102, 0.12);
     }
     .action-btn.primary {
       background: var(--navy);
@@ -225,8 +227,8 @@
       border: 1px solid var(--navy);
     }
     .action-btn.primary:hover {
-      background: #1e4268;
-      border-color: #1e4268;
+      background: #464d87;
+      border-color: #464d87;
     }
     .action-btn.secondary {
       background: var(--surface);
@@ -249,9 +251,51 @@
       padding-top: 0.9rem;
     }
 
+    /* Right Hero Stack: Logo Badge + Spinning Lung Card */
+    .hero-visual-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+    .logo-showcase {
+      background: #ebe6f5;
+      border: 1px solid var(--border-strong);
+      border-radius: 6px;
+      padding: 0.85rem 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.9rem;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    .logo-showcase:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(52, 57, 102, 0.08);
+    }
+    .logo-showcase img {
+      width: 68px;
+      height: 68px;
+      object-fit: cover;
+      border-radius: 6px;
+      border: 1px solid rgba(52, 57, 102, 0.16);
+      flex-shrink: 0;
+    }
+    .logo-meta-title {
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--navy);
+      letter-spacing: 0.05em;
+    }
+    .logo-meta-sub {
+      font-size: 0.8rem;
+      color: var(--ink-soft);
+      line-height: 1.38;
+      margin-top: 0.15rem;
+    }
+
     /* Spinning Lung Hero Card */
     .hero-graphic {
-      background: #dce5ee;
+      background: #ebe6f5;
       border: 1px solid var(--border-strong);
       border-radius: 6px;
       padding: 1rem 1.15rem 1.15rem;
@@ -260,10 +304,10 @@
     }
     .hero-graphic:hover {
       transform: translateY(-4px);
-      box-shadow: 0 12px 28px rgba(20, 25, 32, 0.08);
+      box-shadow: 0 12px 28px rgba(52, 57, 102, 0.09);
     }
     .lung-stage {
-      height: 195px;
+      height: 185px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -271,8 +315,8 @@
       transform-style: preserve-3d;
     }
     .lung-spinner {
-      width: 150px;
-      height: 175px;
+      width: 145px;
+      height: 170px;
       transform-style: preserve-3d;
       animation: spinLung 8s linear infinite;
     }
@@ -347,7 +391,7 @@
       transform: translateY(0);
     }
     .section:hover {
-      box-shadow: 0 10px 26px rgba(20, 25, 32, 0.045);
+      box-shadow: 0 10px 26px rgba(52, 57, 102, 0.05);
     }
 
     .section-num {
@@ -583,7 +627,7 @@
 
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
-      .hero-copy > *, .hero-graphic, .lung-spinner, .section, .pillar, .bio-card, .btn, .action-btn {
+      .hero-copy > *, .hero-graphic, .logo-showcase, .lung-spinner, .section, .pillar, .bio-card, .btn, .action-btn {
         animation: none !important;
         transition: none !important;
         opacity: 1 !important;
@@ -609,11 +653,7 @@
   <nav class="topbar">
     <div class="topbar-inner">
       <div class="brand">
-        <svg class="brand-mark" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-          <rect x="2" y="13" width="5" height="9" fill="#b4233c"/>
-          <rect x="9.5" y="7" width="5" height="15" fill="#16324f"/>
-          <rect x="17" y="2" width="5" height="20" fill="#0b6e66"/>
-        </svg>
+        <img src="SUBGROUP.png" alt="SUBGROUP logo" class="brand-logo" />
         SUBGROUP
       </div>
       <div class="nav-links">
@@ -649,43 +689,53 @@
         </div>
       </div>
 
-      <figure class="hero-graphic" aria-label="Spinning diagram of lungs and airways highlighting early detection">
-        <div class="lung-stage">
-          <svg class="lung-spinner" viewBox="0 0 160 190" role="img" aria-label="Spinning lung diagram">
-            <!-- Trachea & rings -->
-            <line x1="76" y1="6" x2="84" y2="56" stroke="#16324f" stroke-width="2" />
-            <line x1="72" y1="14" x2="88" y2="14" stroke="#16324f" stroke-width="1.3" />
-            <line x1="72" y1="22" x2="88" y2="22" stroke="#16324f" stroke-width="1.3" />
-            <line x1="72" y1="30" x2="88" y2="30" stroke="#16324f" stroke-width="1.3" />
-            <line x1="72" y1="38" x2="88" y2="38" stroke="#16324f" stroke-width="1.3" />
-            <line x1="72" y1="46" x2="88" y2="46" stroke="#16324f" stroke-width="1.3" />
-
-            <!-- Left lung lobe -->
-            <path d="M 73 46 C 48 44, 28 68, 26 112 C 25 142, 32 162, 42 166 L 76 162 C 74 126, 74 84, 73 46 Z"
-                  fill="rgba(255,255,255,0.45)" stroke="#16324f" stroke-width="1.8" />
-            <!-- Right lung lobe -->
-            <path d="M 87 46 C 114 42, 136 68, 139 114 C 141 146, 135 168, 122 174 L 84 166 C 85 128, 85 84, 87 46 Z"
-                  fill="rgba(255,255,255,0.45)" stroke="#16324f" stroke-width="1.8" />
-
-            <!-- Bronchial branches -->
-            <polyline points="80,56 62,82 44,104 54,132 68,150" fill="none" stroke="#16324f" stroke-width="1.3" />
-            <line x1="62" y1="82" x2="36" y2="76" stroke="#16324f" stroke-width="1.2" />
-            <line x1="44" y1="104" x2="66" y2="106" stroke="#16324f" stroke-width="1.2" />
-
-            <polyline points="80,56 98,84 102,118 118,144" fill="none" stroke="#16324f" stroke-width="1.3" />
-            <line x1="98" y1="84" x2="122" y2="96" stroke="#16324f" stroke-width="1.2" />
-            <line x1="102" y1="118" x2="124" y2="124" stroke="#16324f" stroke-width="1.2" />
-
-            <!-- Early nodule marker -->
-            <circle cx="52" cy="134" r="3" fill="#16324f" />
-            <circle cx="52" cy="134" r="7.5" fill="none" stroke="#d99b26" stroke-width="1.4" stroke-dasharray="3 2" />
-          </svg>
+      <div class="hero-visual-stack">
+        <div class="logo-showcase">
+          <img src="SUBGROUP.png" alt="SUBGROUP network heart emblem" />
+          <div>
+            <div class="logo-meta-title">SUBGROUP IDENTITY</div>
+            <div class="logo-meta-sub">Connected nodes inside a shared heart—mapping every subgroup behind the average.</div>
+          </div>
         </div>
-        <figcaption class="graphic-caption">
-          <span>FIG 0.1 — SPINNING LUNG / LDCT</span>
-          <span>3D ROTATION</span>
-        </figcaption>
-      </figure>
+
+        <figure class="hero-graphic" aria-label="Spinning diagram of lungs and airways highlighting early detection">
+          <div class="lung-stage">
+            <svg class="lung-spinner" viewBox="0 0 160 190" role="img" aria-label="Spinning lung diagram">
+              <!-- Trachea & rings -->
+              <line x1="76" y1="6" x2="84" y2="56" stroke="#343966" stroke-width="2" />
+              <line x1="72" y1="14" x2="88" y2="14" stroke="#343966" stroke-width="1.3" />
+              <line x1="72" y1="22" x2="88" y2="22" stroke="#343966" stroke-width="1.3" />
+              <line x1="72" y1="30" x2="88" y2="30" stroke="#343966" stroke-width="1.3" />
+              <line x1="72" y1="38" x2="88" y2="38" stroke="#343966" stroke-width="1.3" />
+              <line x1="72" y1="46" x2="88" y2="46" stroke="#343966" stroke-width="1.3" />
+
+              <!-- Left lung lobe -->
+              <path d="M 73 46 C 48 44, 28 68, 26 112 C 25 142, 32 162, 42 166 L 76 162 C 74 126, 74 84, 73 46 Z"
+                    fill="rgba(255,255,255,0.55)" stroke="#343966" stroke-width="1.8" />
+              <!-- Right lung lobe -->
+              <path d="M 87 46 C 114 42, 136 68, 139 114 C 141 146, 135 168, 122 174 L 84 166 C 85 128, 85 84, 87 46 Z"
+                    fill="rgba(255,255,255,0.55)" stroke="#343966" stroke-width="1.8" />
+
+              <!-- Bronchial branches -->
+              <polyline points="80,56 62,82 44,104 54,132 68,150" fill="none" stroke="#343966" stroke-width="1.3" />
+              <line x1="62" y1="82" x2="36" y2="76" stroke="#343966" stroke-width="1.2" />
+              <line x1="44" y1="104" x2="66" y2="106" stroke="#343966" stroke-width="1.2" />
+
+              <polyline points="80,56 98,84 102,118 118,144" fill="none" stroke="#343966" stroke-width="1.3" />
+              <line x1="98" y1="84" x2="122" y2="96" stroke="#343966" stroke-width="1.2" />
+              <line x1="102" y1="118" x2="124" y2="124" stroke="#343966" stroke-width="1.2" />
+
+              <!-- Early nodule marker -->
+              <circle cx="52" cy="134" r="3" fill="#8e3b6e" />
+              <circle cx="52" cy="134" r="7.5" fill="none" stroke="#574b90" stroke-width="1.4" stroke-dasharray="3 2" />
+            </svg>
+          </div>
+          <figcaption class="graphic-caption">
+            <span>FIG 0.1 — SPINNING LUNG / LDCT</span>
+            <span>3D ROTATION</span>
+          </figcaption>
+        </figure>
+      </div>
     </header>
   </div>
 
@@ -893,10 +943,10 @@
     // ---------- FALLBACK DATA (used if opened locally via file://) ----------
     const FALLBACK_DATA = {
       kpis: [
-        { label: "National Eligible Screened", value: "24.4%", note: "CDC BRFSS / ALA benchmark", color: "#16324f" },
-        { label: "State Range Spread", value: "25.2 pts", note: "MA (38.7%) vs. SD (13.5%)", color: "#b4233c" },
-        { label: "Illinois Benchmark", value: "22.9%", note: "Local outreach baseline", color: "#0b6e66" },
-        { label: "Coverage Gap", value: "+19.0 pts", note: "Public vs. Uninsured", color: "#a15207" }
+        { label: "National Eligible Screened", value: "24.4%", note: "CDC BRFSS / ALA benchmark", color: "#343966" },
+        { label: "State Range Spread", value: "25.2 pts", note: "MA (38.7%) vs. SD (13.5%)", color: "#8e3b6e" },
+        { label: "Illinois Benchmark", value: "22.9%", note: "Local outreach baseline", color: "#574b90" },
+        { label: "Coverage Gap", value: "+19.0 pts", note: "Public vs. Uninsured", color: "#6d599c" }
       ],
       views: {
         aggregate: {
@@ -904,7 +954,7 @@
           values: [24.4],
           ciLow: [23.7],
           ciHigh: [25.1],
-          colors: ["#16324f"],
+          colors: ["#343966"],
           stats: [
             { label: "Point Estimate", value: "24.4%" },
             { label: "95% CI", value: "23.7% – 25.1%" },
@@ -926,13 +976,13 @@
         const yPos = y.getPixelForValue(24.4);
         ctx.save();
         ctx.setLineDash([6, 4]);
-        ctx.strokeStyle = "#16324f";
+        ctx.strokeStyle = "#343966";
         ctx.lineWidth = 1.5;
         ctx.beginPath();
         ctx.moveTo(left, yPos);
         ctx.lineTo(right, yPos);
         ctx.stroke();
-        ctx.fillStyle = "#16324f";
+        ctx.fillStyle = "#343966";
         ctx.font = "600 10px 'IBM Plex Mono', monospace";
         ctx.fillText("US BENCHMARK 24.4%", left + 6, yPos - 6);
         ctx.restore();
@@ -972,12 +1022,12 @@
           y: {
             beginAtZero: true,
             max: 48,
-            grid: { color: "#e6e2d8" },
-            ticks: { color: "#667080", font: { family: "IBM Plex Mono" }, callback: (v) => `${v}%` }
+            grid: { color: "#e6e0f2" },
+            ticks: { color: "#676d96", font: { family: "IBM Plex Mono" }, callback: (v) => `${v}%` }
           },
           x: {
             grid: { display: false },
-            ticks: { color: "#141920", font: { family: "Inter", weight: "600" } }
+            ticks: { color: "#1e213b", font: { family: "Inter", weight: "600" } }
           }
         }
       },
@@ -1090,13 +1140,13 @@
           const xPos = x.getPixelForValue(idx);
           ctx.save();
           ctx.setLineDash([4, 4]);
-          ctx.strokeStyle = "#667080";
+          ctx.strokeStyle = "#676d96";
           ctx.lineWidth = 1.25;
           ctx.beginPath();
           ctx.moveTo(xPos, top);
           ctx.lineTo(xPos, bottom);
           ctx.stroke();
-          ctx.fillStyle = "#667080";
+          ctx.fillStyle = "#676d96";
           ctx.font = "500 10px 'IBM Plex Mono', monospace";
           ctx.fillText(val > 0 ? "+1.96" : "−1.96", xPos + (val > 0 ? 4 : -34), top + 12);
           ctx.restore();
@@ -1112,7 +1162,7 @@
           {
             label: "Standard Normal Curve",
             data: xs.map(normalPdf),
-            borderColor: "#16324f",
+            borderColor: "#343966",
             borderWidth: 2,
             pointRadius: 0,
             tension: 0.25,
@@ -1121,8 +1171,8 @@
           {
             label: "Two-Tailed p-Value Region",
             data: xs.map(x => Math.abs(x) >= 2.8 ? normalPdf(x) : null),
-            borderColor: "#b4233c",
-            backgroundColor: "rgba(180, 35, 60, 0.22)",
+            borderColor: "#8e3b6e",
+            backgroundColor: "rgba(142, 59, 110, 0.22)",
             borderWidth: 0,
             pointRadius: 0,
             fill: "origin"
@@ -1135,7 +1185,7 @@
         animation: { duration: 220 },
         plugins: { legend: { display: false } },
         scales: {
-          x: { grid: { display: false }, ticks: { color: "#667080", font: { family: "IBM Plex Mono" }, maxTicksLimit: 9 } },
+          x: { grid: { display: false }, ticks: { color: "#676d96", font: { family: "IBM Plex Mono" }, maxTicksLimit: 9 } },
           y: { display: false, min: 0, max: 0.44 }
         }
       },
@@ -1175,7 +1225,7 @@
         labels: ["Covered Group", "Pooled Average", "Underserved Group"],
         datasets: [{
           data: [28, 24.55, 5],
-          backgroundColor: ["#0b6e66", "#16324f", "#b4233c"],
+          backgroundColor: ["#574b90", "#343966", "#8e3b6e"],
           borderRadius: 3,
           maxBarThickness: 52
         }]
@@ -1187,8 +1237,8 @@
         animation: { duration: 180 },
         plugins: { legend: { display: false } },
         scales: {
-          x: { beginAtZero: true, max: 55, grid: { color: "#e6e2d8" }, ticks: { color: "#667080", font: { family: "IBM Plex Mono" }, callback: v => `${v}%` } },
-          y: { grid: { display: false }, ticks: { color: "#141920", font: { family: "Inter", weight: "600" } } }
+          x: { beginAtZero: true, max: 55, grid: { color: "#e6e0f2" }, ticks: { color: "#676d96", font: { family: "IBM Plex Mono" }, callback: v => `${v}%` } },
+          y: { grid: { display: false }, ticks: { color: "#1e213b", font: { family: "Inter", weight: "600" } } }
         }
       }
     });
