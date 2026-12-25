@@ -7,278 +7,435 @@
   <meta name="description" content="Disaggregating lung cancer screening averages with AP Statistics, policy benchmarks, and molecular biology context." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Newsreader:opsz,wght@6..72,600;6..72,700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,700;1,6..72,500&display=swap" rel="stylesheet" />
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
   <style>
     :root {
-      --bg: #f8fafc;
+      --bg: #f6f5f1;
       --surface: #ffffff;
-      --surface-subtle: #f1f5f9;
-      --border: #e2e8f0;
-      --ink: #0f172a;
-      --ink-soft: #475569;
-      --ink-muted: #64748b;
-      --navy: #1e3a5f;
-      --teal: #0f766e;
-      --teal-soft: #ccfbf1;
-      --amber: #b45309;
-      --rose: #be123c;
-      --radius: 14px;
-      --shadow: 0 1px 3px rgba(15, 23, 42, 0.05), 0 8px 24px rgba(15, 23, 42, 0.04);
+      --surface-tint: #efede6;
+      --border: #ddd9ce;
+      --border-strong: #c7c1b3;
+      --ink: #141920;
+      --ink-soft: #434c59;
+      --ink-muted: #667080;
+      --navy: #16324f;
+      --teal: #0b6e66;
+      --teal-soft: #e0f2f1;
+      --crimson: #b4233c;
+      --crimson-soft: #fde8ec;
+      --amber: #a15207;
+      --mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+      --serif: "Newsreader", Georgia, serif;
+      --sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
-      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-family: var(--sans);
       background: var(--bg);
       color: var(--ink);
-      line-height: 1.6;
+      line-height: 1.62;
       -webkit-font-smoothing: antialiased;
     }
 
-    .topbar {
-      background: var(--surface);
+    /* Subtle editorial grid background at top */
+    .masthead-wrap {
+      background:
+        linear-gradient(to right, rgba(22, 50, 79, 0.04) 1px, transparent 1px) 0 0 / 32px 32px,
+        linear-gradient(to bottom, rgba(22, 50, 79, 0.04) 1px, transparent 1px) 0 0 / 32px 32px,
+        var(--surface);
       border-bottom: 1px solid var(--border);
+    }
+
+    .topbar {
+      border-bottom: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(8px);
       position: sticky;
       top: 0;
-      z-index: 20;
+      z-index: 30;
     }
     .topbar-inner {
-      max-width: 1080px;
+      max-width: 1100px;
       margin: 0 auto;
-      padding: 0.85rem 1.25rem;
+      padding: 0.75rem 1.25rem;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 1rem;
     }
     .brand {
-      font-weight: 800;
-      font-size: 1rem;
-      letter-spacing: 0.06em;
+      font-family: var(--mono);
+      font-weight: 600;
+      font-size: 0.9rem;
+      letter-spacing: 0.08em;
       color: var(--navy);
       display: flex;
       align-items: center;
-      gap: 0.5rem;
+      gap: 0.55rem;
     }
-    .brand-dot {
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
-      background: var(--teal);
+    .brand-mark {
+      width: 18px;
+      height: 18px;
       display: inline-block;
     }
     .nav-links {
       display: flex;
       gap: 1.25rem;
-      font-size: 0.88rem;
+      font-size: 0.84rem;
       font-weight: 500;
     }
-    .nav-links a { color: var(--ink-soft); text-decoration: none; }
+    .nav-links a {
+      color: var(--ink-soft);
+      text-decoration: none;
+    }
     .nav-links a:hover { color: var(--navy); }
 
     .container {
-      max-width: 1080px;
+      max-width: 1100px;
       margin: 0 auto;
       padding: 2.5rem 1.25rem 4rem;
     }
 
-    .hero { margin-bottom: 2.25rem; }
-    .eyebrow {
-      display: inline-block;
-      font-size: 0.75rem;
-      font-weight: 700;
-      letter-spacing: 0.08em;
+    /* Hero */
+    .hero {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 3rem 1.25rem 2.75rem;
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 2.5rem;
+      align-items: center;
+    }
+    .kicker {
+      font-family: var(--mono);
+      font-size: 0.74rem;
+      font-weight: 600;
+      letter-spacing: 0.09em;
       text-transform: uppercase;
       color: var(--teal);
-      background: var(--teal-soft);
-      padding: 0.3rem 0.7rem;
-      border-radius: 999px;
-      margin-bottom: 0.9rem;
+      margin-bottom: 0.85rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+    .kicker::before {
+      content: "";
+      width: 22px;
+      height: 2px;
+      background: var(--teal);
+      display: inline-block;
     }
     h1 {
-      font-family: "Newsreader", Georgia, serif;
-      font-size: clamp(2.15rem, 4.5vw, 3.25rem);
+      font-family: var(--serif);
+      font-size: clamp(2.35rem, 4.6vw, 3.5rem);
       font-weight: 700;
-      line-height: 1.12;
+      line-height: 1.08;
+      letter-spacing: -0.025em;
       color: var(--ink);
-      letter-spacing: -0.02em;
-      margin-bottom: 0.75rem;
+      margin-bottom: 1rem;
     }
     .hero-sub {
+      font-size: 1.05rem;
       color: var(--ink-soft);
-      font-size: 1.08rem;
-      max-width: 68ch;
+      max-width: 60ch;
+      margin-bottom: 1.35rem;
+    }
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem 1.5rem;
+      font-family: var(--mono);
+      font-size: 0.76rem;
+      color: var(--ink-muted);
+      border-top: 1px solid var(--border);
+      padding-top: 0.9rem;
+    }
+    .hero-graphic {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 1.25rem;
+    }
+    .graphic-caption {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      color: var(--ink-muted);
+      margin-top: 0.65rem;
+      display: flex;
+      justify-content: space-between;
     }
 
+    /* KPI Strip */
     .kpi-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 1rem;
-      margin-bottom: 2rem;
-    }
-    .kpi-card {
+      gap: 0;
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 1.25rem 1.35rem;
-      box-shadow: var(--shadow);
+      border-radius: 6px;
+      margin-bottom: 2.25rem;
+      overflow: hidden;
     }
+    .kpi-card {
+      padding: 1.2rem 1.35rem;
+      border-right: 1px solid var(--border);
+    }
+    .kpi-card:last-child { border-right: none; }
     .kpi-label {
-      font-size: 0.78rem;
+      font-family: var(--mono);
+      font-size: 0.71rem;
       font-weight: 600;
       text-transform: uppercase;
       letter-spacing: 0.06em;
       color: var(--ink-muted);
     }
     .kpi-val {
-      font-size: 2rem;
-      font-weight: 800;
-      letter-spacing: -0.03em;
+      font-family: var(--serif);
+      font-size: 2.15rem;
+      font-weight: 700;
+      line-height: 1.15;
       margin: 0.25rem 0 0.2rem;
       color: var(--navy);
     }
-    .kpi-note { font-size: 0.82rem; color: var(--ink-muted); }
+    .kpi-note { font-size: 0.8rem; color: var(--ink-soft); }
 
-    .card {
+    /* Sections */
+    .section {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 1.75rem;
+      border-radius: 6px;
+      padding: 2rem;
       margin-bottom: 1.75rem;
-      box-shadow: var(--shadow);
     }
-    .card-header {
+    .section-num {
+      font-family: var(--mono);
+      font-size: 0.74rem;
+      color: var(--teal);
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 0.35rem;
+    }
+    .section-header {
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
-      align-items: flex-start;
+      align-items: flex-end;
       gap: 1rem;
-      margin-bottom: 1.25rem;
+      margin-bottom: 1.35rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid var(--border);
     }
-    .card h2 {
-      font-family: "Newsreader", Georgia, serif;
-      font-size: 1.55rem;
+    .section h2 {
+      font-family: var(--serif);
+      font-size: 1.7rem;
+      font-weight: 700;
+      line-height: 1.2;
       color: var(--ink);
-      margin-bottom: 0.25rem;
     }
-    .card-desc {
+    .section-desc {
       font-size: 0.94rem;
       color: var(--ink-soft);
-      max-width: 68ch;
+      max-width: 66ch;
+      margin-top: 0.3rem;
     }
 
-    .btn-group { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    /* Controls */
+    .btn-group { display: flex; flex-wrap: wrap; gap: 0.4rem; }
     .btn {
-      font-family: inherit;
-      font-size: 0.86rem;
-      font-weight: 600;
-      padding: 0.5rem 0.95rem;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      background: var(--surface-subtle);
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      font-weight: 500;
+      padding: 0.48rem 0.85rem;
+      border-radius: 4px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg);
       color: var(--ink-soft);
       cursor: pointer;
-      transition: all 0.15s ease;
+      transition: all 0.14s ease;
     }
     .btn:hover { border-color: var(--navy); color: var(--navy); }
-    .btn.active { background: var(--navy); color: #ffffff; border-color: var(--navy); }
+    .btn.active {
+      background: var(--navy);
+      color: #ffffff;
+      border-color: var(--navy);
+    }
 
-    .chart-box { position: relative; height: 330px; width: 100%; }
-    .chart-box-sm { position: relative; height: 270px; width: 100%; }
+    .chart-box { position: relative; height: 340px; width: 100%; }
+    .chart-box-sm { position: relative; height: 280px; width: 100%; }
 
     .stat-strip {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
-      gap: 0.75rem;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 1rem;
       margin-top: 1.25rem;
-      padding: 1rem;
-      background: var(--surface-subtle);
-      border-radius: 10px;
+      padding: 1rem 1.15rem;
+      background: var(--surface-tint);
+      border-radius: 4px;
       border: 1px solid var(--border);
     }
     .stat-item-label {
-      font-size: 0.74rem;
+      font-family: var(--mono);
+      font-size: 0.69rem;
       text-transform: uppercase;
-      letter-spacing: 0.05em;
+      letter-spacing: 0.06em;
       color: var(--ink-muted);
-      font-weight: 600;
     }
     .stat-item-value {
-      font-size: 1.05rem;
-      font-weight: 700;
+      font-family: var(--mono);
+      font-size: 1rem;
+      font-weight: 600;
       color: var(--ink);
       margin-top: 0.15rem;
     }
 
     .callout {
       margin-top: 1.1rem;
-      padding: 0.95rem 1.1rem;
+      padding: 0.9rem 1.1rem;
       border-left: 3px solid var(--teal);
-      background: #f0fdfa;
-      border-radius: 0 8px 8px 0;
-      font-size: 0.92rem;
+      background: var(--teal-soft);
+      font-size: 0.91rem;
       color: var(--ink);
     }
 
-    .slider-row {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
+    /* Slider rows */
+    .slider-panel {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
       gap: 1rem;
       margin: 1rem 0 1.25rem;
-      padding: 0.9rem 1rem;
-      background: var(--surface-subtle);
-      border-radius: 10px;
+      padding: 1rem 1.1rem;
+      background: var(--surface-tint);
+      border: 1px solid var(--border);
+      border-radius: 4px;
     }
-    .slider-row label { font-size: 0.88rem; font-weight: 600; color: var(--ink); }
-    input[type="range"] { flex: 1; min-width: 180px; accent-color: var(--navy); }
+    .slider-item label {
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--ink);
+      margin-bottom: 0.4rem;
+    }
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--navy);
+      cursor: pointer;
+    }
 
-    .two-col {
+    /* Solution Grid */
+    .solution-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
-      gap: 1rem;
-      margin-top: 1rem;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.25rem;
+      margin-top: 1.15rem;
+    }
+    .pillar {
+      border: 1px solid var(--border);
+      background: var(--bg);
+      border-radius: 4px;
+      padding: 1.25rem;
+    }
+    .pillar-num {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      color: var(--crimson);
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      margin-bottom: 0.4rem;
+    }
+    .pillar h3 {
+      font-family: var(--serif);
+      font-size: 1.18rem;
+      margin-bottom: 0.45rem;
+      color: var(--ink);
+    }
+    .pillar p {
+      font-size: 0.89rem;
+      color: var(--ink-soft);
+    }
+
+    /* Timeline strip */
+    .timeline {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 0.75rem;
+      margin-top: 1.35rem;
+      padding-top: 1.2rem;
+      border-top: 1px dashed var(--border-strong);
+    }
+    .tl-date {
+      font-family: var(--mono);
+      font-size: 0.73rem;
+      font-weight: 600;
+      color: var(--navy);
+    }
+    .tl-desc { font-size: 0.84rem; color: var(--ink-soft); }
+
+    /* Bio cards */
+    .bio-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.25rem;
+      margin-top: 1.1rem;
     }
     .bio-card {
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 1.15rem;
-      background: var(--bg);
+      border-top: 3px solid var(--navy);
+      padding-top: 0.9rem;
     }
+    .bio-card.alt { border-top-color: var(--teal); }
+    .bio-card.env { border-top-color: var(--crimson); }
     .bio-tag {
-      font-size: 0.72rem;
-      font-weight: 700;
+      font-family: var(--mono);
+      font-size: 0.7rem;
       text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--navy);
+      letter-spacing: 0.07em;
+      color: var(--ink-muted);
+      margin-bottom: 0.25rem;
+    }
+    .bio-card h3 {
+      font-family: var(--serif);
+      font-size: 1.15rem;
       margin-bottom: 0.35rem;
     }
-    .bio-card h3 { font-size: 1rem; margin-bottom: 0.35rem; color: var(--ink); }
     .bio-card p { font-size: 0.88rem; color: var(--ink-soft); }
 
-    .poll-row { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 0.9rem; }
+    /* Poll */
+    .poll-row { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.9rem; }
     #poll-feedback {
       margin-top: 0.75rem;
-      font-size: 0.9rem;
+      font-family: var(--mono);
+      font-size: 0.82rem;
       font-weight: 600;
       color: var(--teal);
     }
 
     footer {
-      max-width: 1080px;
+      max-width: 1100px;
       margin: 0 auto;
-      padding: 1.5rem 1.25rem 3rem;
+      padding: 1.5rem 1.25rem 3.25rem;
       border-top: 1px solid var(--border);
       font-size: 0.82rem;
       color: var(--ink-muted);
     }
-    .disclaimer { margin-top: 0.5rem; }
+    footer code {
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      background: var(--surface-tint);
+      padding: 0.1rem 0.35rem;
+      border-radius: 3px;
+    }
 
-    @media (max-width: 640px) {
+    @media (max-width: 820px) {
+      .hero { grid-template-columns: 1fr; padding-top: 2rem; }
+      .kpi-card { border-right: none; border-bottom: 1px solid var(--border); }
+      .kpi-card:last-child { border-bottom: none; }
       .nav-links { display: none; }
-      .card { padding: 1.25rem; }
+      .section { padding: 1.35rem; }
     }
   </style>
 </head>
@@ -286,32 +443,71 @@
 
   <nav class="topbar">
     <div class="topbar-inner">
-      <div class="brand"><span class="brand-dot"></span>SUBGROUP</div>
+      <div class="brand">
+        <svg class="brand-mark" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <rect x="2" y="13" width="5" height="9" fill="#b4233c"/>
+          <rect x="9.5" y="7" width="5" height="15" fill="#16324f"/>
+          <rect x="17" y="2" width="5" height="20" fill="#0b6e66"/>
+        </svg>
+        SUBGROUP
+      </div>
       <div class="nav-links">
-        <a href="#paradox">Paradox Explorer</a>
-        <a href="#inference">Normal Curve &amp; z-Test</a>
-        <a href="#biology">Molecular Context</a>
+        <a href="#paradox">01 Paradox</a>
+        <a href="#solution">02 Solution</a>
+        <a href="#inference">03 z-Curve</a>
+        <a href="#simulator">04 Bias Lab</a>
+        <a href="#biology">05 Biology</a>
       </div>
     </div>
   </nav>
 
-  <main class="container">
+  <div class="masthead-wrap">
     <header class="hero">
-      <span class="eyebrow">ALCSI 2027 · Lung Cancer Equity Audit</span>
-      <h1>Screening averages hide who gets missed.</h1>
-      <p class="hero-sub">
-        <strong>SUBGROUP</strong> (<em>Screening Uptake Breakdown &amp; Gap Reporting for Underserved Populations</em>) disaggregates headline lung cancer screening rates using stratified statistics, confidence intervals, and hypothesis testing.
-      </p>
-    </header>
+      <div>
+        <div class="kicker">ALCSI 2027 · Open-Source Equity Audit</div>
+        <h1>Averages flatten the gap. Subgroups reveal it.</h1>
+        <p class="hero-sub">
+          <strong>SUBGROUP</strong> (<em>Screening Uptake Breakdown &amp; Gap Reporting for Underserved Populations</em>) uses stratified AP Statistics, policy benchmarks, and molecular biology context to show who low-dose CT lung cancer screening actually misses.
+        </p>
+        <div class="hero-meta">
+          <span>DATASET: CDC BRFSS &amp; ALA</span>
+          <span>STACK: PYTHON · JSON · CHART.JS</span>
+          <span>PHASE 1: LUNG CANCER</span>
+        </div>
+      </div>
 
+      <!-- Editorial SVG Data Art -->
+      <figure class="hero-graphic" aria-label="Abstract comparison of a single average line versus stratified subgroup distributions">
+        <svg viewBox="0 0 320 175" width="100%" height="auto" role="img">
+          <line x1="20" y1="88" x2="300" y2="88" stroke="#16324f" stroke-width="1.5" stroke-dasharray="5 4"/>
+          <text x="22" y="80" font-family="IBM Plex Mono, monospace" font-size="9" fill="#16324f">POOLED AVG (24.4%)</text>
+          <!-- High subgroup curve -->
+          <path d="M 140 150 Q 215 150 230 35 Q 245 150 310 150" fill="rgba(11,110,102,0.14)" stroke="#0b6e66" stroke-width="2"/>
+          <text x="200" y="25" font-family="IBM Plex Mono, monospace" font-size="9" fill="#0b6e66">MA / INSURED</text>
+          <!-- Low subgroup curve -->
+          <path d="M 10 150 Q 65 150 85 52 Q 105 150 180 150" fill="rgba(180,35,60,0.14)" stroke="#b4233c" stroke-width="2"/>
+          <text x="45" y="42" font-family="IBM Plex Mono, monospace" font-size="9" fill="#b4233c">UNINSURED / LOW</text>
+          <line x1="12" y1="150" x2="308" y2="150" stroke="#c7c1b3" stroke-width="1"/>
+        </svg>
+        <figcaption class="graphic-caption">
+          <span>FIG 0.1 — SIMPSON'S PARADOX</span>
+          <span>CONCEPTUAL</span>
+        </figcaption>
+      </figure>
+    </header>
+  </div>
+
+  <main class="container">
     <section class="kpi-grid" id="kpiGrid" aria-label="Headline metrics"></section>
 
-    <section class="card" id="paradox">
-      <div class="card-header">
+    <!-- 01 Paradox Explorer -->
+    <section class="section" id="paradox">
+      <div class="section-header">
         <div>
-          <h2>1. Reveal the Paradox</h2>
-          <p class="card-desc">
-            Switch from the single headline average to stratified subgroups. Data loads automatically from <code>data/data.json</code>.
+          <div class="section-num">Section 01 · Empirical Breakdown</div>
+          <h2>Reveal the Paradox</h2>
+          <p class="section-desc">
+            Toggle from the single national headline average to stratified subgroups. The dashed line marks the <strong>24.4% U.S. benchmark</strong>; data loads dynamically from <code>data/data.json</code>.
           </p>
         </div>
         <div class="btn-group" id="viewButtons" role="tablist" aria-label="Stratification views">
@@ -329,25 +525,81 @@
       <div class="callout" id="insightCallout"></div>
     </section>
 
-    <section class="card" id="inference">
-      <div class="card-header">
-        <div>
-          <h2>2. Interactive Normal Curve &amp; Two-Proportion z-Test</h2>
-          <p class="card-desc">
-            Inspect the <strong>standard normal distribution</strong> and shaded two-tailed rejection regions (α = 0.05, |z| ≥ 1.96).
-          </p>
+    <!-- 02 Proposed Solution -->
+    <section class="section" id="solution">
+      <div class="section-num">Section 02 · Proposed ALCSI Solution</div>
+      <h2>From Hidden Averages to Targeted Action</h2>
+      <p class="section-desc">
+        One-size-fits-all awareness campaigns miss the exact communities with the lowest low-dose CT (LDCT) screening uptake. <strong>SUBGROUP</strong> pairs an open-source equity audit with targeted, low-barrier interventions.
+      </p>
+
+      <div class="solution-grid">
+        <div class="pillar">
+          <div class="pillar-num">PILLAR 01 · AUDIT</div>
+          <h3>Stratified Gap Reporting</h3>
+          <p>Replace single pooled state/national rates with breakdowns by insurance status, state policy, age, and local environmental risk—backed by 95% CIs, <em>z</em>-tests, and χ² tests so gaps are proven, not guessed.</p>
         </div>
-        <div class="btn-group">
-          <button class="btn" data-zpreset="4.0">Strong Evidence (z = 4.0)</button>
-          <button class="btn" data-zpreset="2.1">Borderline (z = 2.1)</button>
-          <button class="btn" data-zpreset="1.2">Not Sig. (z = 1.2)</button>
+        <div class="pillar">
+          <div class="pillar-num">PILLAR 02 · INTERVENTION</div>
+          <h3>Targeted Navigation &amp; Policy</h3>
+          <p>Direct shared decision-making (SDM), patient navigation, and coverage outreach specifically toward low-uptake, uninsured, and newly eligible cohorts instead of spreading resources thin.</p>
+        </div>
+        <div class="pillar">
+          <div class="pillar-num">PILLAR 03 · SCALE</div>
+          <h3>Open-Source Forkable Playbook</h3>
+          <p>Modular Python + JSON + HTML architecture built so local chapters (starting with Illinois &amp; Lake County) can plug in their own CSVs—and expand to metabolic cancers after May 2027.</p>
         </div>
       </div>
 
-      <div class="slider-row">
-        <label for="zSlider">Observed |z| statistic: <span id="zDisplay">2.80</span></label>
-        <input id="zSlider" type="range" min="0" max="4.5" step="0.05" value="2.80" />
-        <span id="pDisplay" style="font-size:0.88rem;font-weight:700;color:var(--navy);">p = 0.0051</span>
+      <div class="timeline" aria-label="Project timeline">
+        <div>
+          <div class="tl-date">FEB 1, 2027</div>
+          <div class="tl-desc">One-page ALCSI proposal submitted with stratified methodology &amp; metrics plan.</div>
+        </div>
+        <div>
+          <div class="tl-date">FEB – APR 2027</div>
+          <div class="tl-desc">Local Illinois / Lake County data integration &amp; short-form "Plot Twist Data" outreach.</div>
+        </div>
+        <div>
+          <div class="tl-date">MAY 15, 2027</div>
+          <div class="tl-desc">Final ALCSI metric report + comprehension poll &amp; statistical findings.</div>
+        </div>
+        <div>
+          <div class="tl-date">POST-MAY 2027</div>
+          <div class="tl-desc">Repurpose SUBGROUP toolkit for metabolic cancers &amp; broader health disparities.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 Interactive Normal Curve -->
+    <section class="section" id="inference">
+      <div class="section-header">
+        <div>
+          <div class="section-num">Section 03 · Statistical Inference</div>
+          <h2>Interactive Normal Curve &amp; Two-Proportion z-Test</h2>
+          <p class="section-desc">
+            Is a subgroup gap real or random sampling noise? Drag the slider or pick a preset to inspect the two-tailed rejection region beyond the dashed critical lines (<strong>α = 0.05, |z| = 1.96</strong>).
+          </p>
+        </div>
+        <div class="btn-group">
+          <button class="btn" data-zpreset="4.0">Strong (z = 4.0)</button>
+          <button class="btn" data-zpreset="2.1">Borderline (z = 2.1)</button>
+          <button class="btn" data-zpreset="1.2">Noise (z = 1.2)</button>
+        </div>
+      </div>
+
+      <div class="slider-panel">
+        <div class="slider-item">
+          <label for="zSlider">
+            <span>Observed |z| statistic</span>
+            <span id="zDisplay">2.80</span>
+          </label>
+          <input id="zSlider" type="range" min="0" max="4.5" step="0.05" value="2.80" />
+        </div>
+        <div class="slider-item" style="display:flex;align-items:center;justify-content:space-between;">
+          <span style="font-family:var(--mono);font-size:0.78rem;color:var(--ink-muted);">TWO-SIDED p-VALUE</span>
+          <span id="pDisplay" style="font-family:var(--mono);font-size:1.25rem;font-weight:600;color:var(--navy);">p = 0.0051</span>
+        </div>
       </div>
 
       <div class="chart-box-sm">
@@ -357,33 +609,66 @@
       <div class="callout" id="zVerdict"></div>
     </section>
 
-    <section class="card" id="biology">
-      <h2>3. Why Thresholds Miss People: Molecular Context</h2>
-      <p class="card-desc">
-        Screening policy relies on numerical cutoffs, while tumor biology and environmental exposure vary across subgroups.
+    <!-- 04 Interactive Simpson's Paradox Simulator -->
+    <section class="section" id="simulator">
+      <div class="section-num">Section 04 · Interactive Bias Lab</div>
+      <h2>How One Average Hides Two Different Realities</h2>
+      <p class="section-desc">
+        Drag the sliders to change the screening rate of an underserved group versus a covered group. Notice how the <strong>pooled average</strong> barely shifts when the underserved group is smaller—hiding a massive equity gap.
       </p>
-      <div class="two-col">
+
+      <div class="slider-panel">
+        <div class="slider-item">
+          <label for="highRate"><span>Covered Group Rate</span><span id="highRateVal">28%</span></label>
+          <input id="highRate" type="range" min="10" max="50" value="28" />
+        </div>
+        <div class="slider-item">
+          <label for="lowRate"><span>Underserved Group Rate</span><span id="lowRateVal">5%</span></label>
+          <input id="lowRate" type="range" min="1" max="35" value="5" />
+        </div>
+        <div class="slider-item">
+          <label for="lowShare"><span>Underserved Share of Pop.</span><span id="lowShareVal">15%</span></label>
+          <input id="lowShare" type="range" min="5" max="50" value="15" />
+        </div>
+      </div>
+
+      <div class="chart-box-sm" style="height:220px;">
+        <canvas id="simChart"></canvas>
+      </div>
+      <div class="stat-strip" id="simStats"></div>
+    </section>
+
+    <!-- 05 Molecular Context -->
+    <section class="section" id="biology">
+      <div class="section-num">Section 05 · Biological Context</div>
+      <h2>Why Numerical Cutoffs Miss High-Risk People</h2>
+      <p class="section-desc">
+        Low-dose CT screening eligibility relies on simple thresholds (age and pack-years), but lung cancer biology spans multiple distinct pathways.
+      </p>
+      <div class="bio-grid">
         <div class="bio-card">
-          <div class="bio-tag">Tobacco-Driven Carcinogenesis</div>
+          <div class="bio-tag">Pathway 01 · Tobacco</div>
           <h3>High Mutational Burden</h3>
-          <p>Prolonged tobacco smoke exposure accumulates heavy somatic mutations, historically motivating the 20+ pack-year USPSTF threshold.</p>
+          <p>Prolonged tobacco exposure accumulates widespread somatic mutations, historically shaping the 20+ pack-year USPSTF screening threshold.</p>
         </div>
-        <div class="bio-card">
-          <div class="bio-tag">Non-Smoking Pathways</div>
-          <h3>EGFR &amp; Adenocarcinoma</h3>
-          <p>Lung cancers in never-smokers and light smokers frequently involve distinct driver mutations (such as EGFR) that smoking-only criteria can miss.</p>
+        <div class="bio-card alt">
+          <div class="bio-tag">Pathway 02 · Never-Smokers</div>
+          <h3>EGFR-Driven Adenocarcinoma</h3>
+          <p>Adenocarcinomas in never-smokers and light smokers frequently involve distinct driver mutations (such as <em>EGFR</em>) that smoking-only criteria exclude.</p>
         </div>
-        <div class="bio-card">
-          <div class="bio-tag">Environmental Exposure</div>
+        <div class="bio-card env">
+          <div class="bio-tag">Pathway 03 · Environment</div>
           <h3>Radon Gas DNA Damage</h3>
-          <p>Radon causes DNA damage independent of smoking history and remains a leading environmental cause of lung cancer in never-smokers.</p>
+          <p>Radon exposure causes DNA damage independent of smoking history and remains a leading environmental cause of lung cancer in never-smokers.</p>
         </div>
       </div>
     </section>
 
-    <section class="card">
-      <h2>Quick Comprehension Check (Anonymous)</h2>
-      <p class="card-desc">Did disaggregating the average change how you view lung cancer screening gaps?</p>
+    <!-- Poll -->
+    <section class="section">
+      <div class="section-num">Metric Collection · Anonymous</div>
+      <h2>Quick Comprehension Check</h2>
+      <p class="section-desc">Did breaking down the national average change what you thought about lung cancer screening gaps?</p>
       <div class="poll-row">
         <button class="btn poll-opt" data-ans="yes">Yes — gaps were wider than I expected</button>
         <button class="btn poll-opt" data-ans="somewhat">Somewhat — good reminder to stratify data</button>
@@ -394,19 +679,18 @@
   </main>
 
   <footer>
-    <strong>SUBGROUP</strong> · Open-Source Public Health Equity Audit (Phase 1: Lung Cancer · Planned Phase 2: Metabolic Cancers)
-    <div class="disclaimer">
-      Educational research tool only — not medical advice or diagnosis. Update <code>data/data.json</code> from <code>subgroup_analysis.py</code> as you verify CDC BRFSS and American Lung Association tables.
-    </div>
+    <strong>SUBGROUP</strong> · Open-Source Public Health Equity Audit (Phase 1: Lung Cancer · Planned Phase 2: Metabolic Cancers)<br />
+    Educational research tool only — not medical advice or diagnosis. Update <code>data/data.json</code> from <code>subgroup_analysis.py</code> as you verify CDC BRFSS and American Lung Association tables.
   </footer>
 
   <script>
+    // ---------- FALLBACK DATA (used if opened locally via file://) ----------
     const FALLBACK_DATA = {
       kpis: [
-        { label: "National Eligible Screened", value: "24.4%", note: "CDC BRFSS / ALA benchmark", color: "#1e3a5f" },
-        { label: "State Range Spread", value: "25.2 pts", note: "MA (38.7%) vs. SD (13.5%)", color: "#be123c" },
-        { label: "Illinois Benchmark", value: "22.9%", note: "Local outreach baseline", color: "#0f766e" },
-        { label: "Coverage Gap", value: "+19.0 pts", note: "Public vs. Uninsured", color: "#b45309" }
+        { label: "National Eligible Screened", value: "24.4%", note: "CDC BRFSS / ALA benchmark", color: "#16324f" },
+        { label: "State Range Spread", value: "25.2 pts", note: "MA (38.7%) vs. SD (13.5%)", color: "#b4233c" },
+        { label: "Illinois Benchmark", value: "22.9%", note: "Local outreach baseline", color: "#0b6e66" },
+        { label: "Coverage Gap", value: "+19.0 pts", note: "Public vs. Uninsured", color: "#a15207" }
       ],
       views: {
         aggregate: {
@@ -414,19 +698,41 @@
           values: [24.4],
           ciLow: [23.7],
           ciHigh: [25.1],
-          colors: ["#1e3a5f"],
+          colors: ["#16324f"],
           stats: [
             { label: "Point Estimate", value: "24.4%" },
             { label: "95% CI", value: "23.7% – 25.1%" },
             { label: "View", value: "Pooled Average" }
           ],
-          insight: "<strong>Aggregate view:</strong> A single national average hides subgroup gaps. Click a breakdown above to stratify."
+          insight: "<strong>Aggregate view:</strong> Pooling everyone into a single 24.4% number hides sharp subgroup disparities. Switch tabs above to stratify."
         }
       }
     };
 
     let siteData = FALLBACK_DATA;
     let currentView = "aggregate";
+
+    // Horizontal dashed reference line plugin (24.4% national benchmark)
+    const benchmarkLinePlugin = {
+      id: "benchmarkLine",
+      afterDatasetsDraw(chart) {
+        if (chart.canvas.id !== "paradoxChart") return;
+        const { ctx, chartArea: { left, right }, scales: { y } } = chart;
+        const yPos = y.getPixelForValue(24.4);
+        ctx.save();
+        ctx.setLineDash([6, 4]);
+        ctx.strokeStyle = "#16324f";
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.moveTo(left, yPos);
+        ctx.lineTo(right, yPos);
+        ctx.stroke();
+        ctx.fillStyle = "#16324f";
+        ctx.font = "600 10px 'IBM Plex Mono', monospace";
+        ctx.fillText("US BENCHMARK 24.4%", left + 6, yPos - 6);
+        ctx.restore();
+      }
+    };
 
     const paradoxChart = new Chart(document.getElementById("paradoxChart").getContext("2d"), {
       type: "bar",
@@ -436,7 +742,7 @@
           label: "Eligible Adults Screened (%)",
           data: [],
           backgroundColor: [],
-          borderRadius: 6,
+          borderRadius: 3,
           maxBarThickness: 84
         }]
       },
@@ -460,15 +766,16 @@
           y: {
             beginAtZero: true,
             max: 48,
-            grid: { color: "#e2e8f0" },
-            ticks: { color: "#64748b", callback: (v) => `${v}%` }
+            grid: { color: "#e6e2d8" },
+            ticks: { color: "#667080", font: { family: "IBM Plex Mono" }, callback: (v) => `${v}%` }
           },
           x: {
             grid: { display: false },
-            ticks: { color: "#0f172a", font: { weight: "600" } }
+            ticks: { color: "#141920", font: { family: "Inter", weight: "600" } }
           }
         }
-      }
+      },
+      plugins: [benchmarkLinePlugin]
     });
 
     function renderKPIs(kpis) {
@@ -502,7 +809,6 @@
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         siteData = await res.json();
       } catch (err) {
-        console.warn("Using fallback data (normal when opened via file://):", err);
         siteData = FALLBACK_DATA;
       }
       renderKPIs(siteData.kpis);
@@ -518,10 +824,8 @@
       });
     });
 
-    // Normal curve
-    function normalPdf(x) {
-      return Math.exp(-0.5 * x * x) / Math.sqrt(2 * Math.PI);
-    }
+    // ---------- NORMAL CURVE WITH ±1.96 CRITICAL LINES ----------
+    function normalPdf(x) { return Math.exp(-0.5 * x * x) / Math.sqrt(2 * Math.PI); }
     function normalCdf(x) {
       const t = 1 / (1 + 0.2316419 * Math.abs(x));
       const d = 0.3989423 * Math.exp(-x * x / 2);
@@ -532,6 +836,30 @@
     const xs = [];
     for (let x = -4.5; x <= 4.501; x += 0.1) xs.push(Number(x.toFixed(1)));
 
+    const critLinesPlugin = {
+      id: "critLines",
+      afterDatasetsDraw(chart) {
+        if (chart.canvas.id !== "normalChart") return;
+        const { ctx, chartArea: { top, bottom }, scales: { x } } = chart;
+        [-1.96, 1.96].forEach(val => {
+          const idx = xs.reduce((best, cur, i) => Math.abs(cur - val) < Math.abs(xs[best] - val) ? i : best, 0);
+          const xPos = x.getPixelForValue(idx);
+          ctx.save();
+          ctx.setLineDash([4, 4]);
+          ctx.strokeStyle = "#667080";
+          ctx.lineWidth = 1.25;
+          ctx.beginPath();
+          ctx.moveTo(xPos, top);
+          ctx.lineTo(xPos, bottom);
+          ctx.stroke();
+          ctx.fillStyle = "#667080";
+          ctx.font = "500 10px 'IBM Plex Mono', monospace";
+          ctx.fillText(val > 0 ? "+1.96" : "−1.96", xPos + (val > 0 ? 4 : -34), top + 12);
+          ctx.restore();
+        });
+      }
+    };
+
     const normalChart = new Chart(document.getElementById("normalChart").getContext("2d"), {
       type: "line",
       data: {
@@ -540,7 +868,7 @@
           {
             label: "Standard Normal Curve",
             data: xs.map(normalPdf),
-            borderColor: "#1e3a5f",
+            borderColor: "#16324f",
             borderWidth: 2,
             pointRadius: 0,
             tension: 0.25,
@@ -549,8 +877,8 @@
           {
             label: "Two-Tailed p-Value Region",
             data: xs.map(x => Math.abs(x) >= 2.8 ? normalPdf(x) : null),
-            borderColor: "#be123c",
-            backgroundColor: "rgba(190, 18, 60, 0.22)",
+            borderColor: "#b4233c",
+            backgroundColor: "rgba(180, 35, 60, 0.22)",
             borderWidth: 0,
             pointRadius: 0,
             fill: "origin"
@@ -562,10 +890,11 @@
         maintainAspectRatio: false,
         plugins: { legend: { display: false } },
         scales: {
-          x: { grid: { display: false }, ticks: { color: "#64748b", maxTicksLimit: 9 } },
+          x: { grid: { display: false }, ticks: { color: "#667080", font: { family: "IBM Plex Mono" }, maxTicksLimit: 9 } },
           y: { display: false, min: 0, max: 0.44 }
         }
-      }
+      },
+      plugins: [critLinesPlugin]
     });
 
     const zSlider = document.getElementById("zSlider");
@@ -579,9 +908,9 @@
 
       const verdict = document.getElementById("zVerdict");
       if (z >= 1.96) {
-        verdict.innerHTML = `<strong>Statistically significant (α = 0.05):</strong> |z| = ${z.toFixed(2)} exceeds ±1.96, providing evidence against equal screening rates between groups.`;
+        verdict.innerHTML = `<strong>Statistically significant (α = 0.05):</strong> |z| = ${z.toFixed(2)} falls beyond the ±1.96 critical lines. We reject the null hypothesis of equal screening rates between subgroups.`;
       } else {
-        verdict.innerHTML = `<strong>Not statistically significant (α = 0.05):</strong> |z| = ${z.toFixed(2)} is within ±1.96, consistent with random sampling variation.`;
+        verdict.innerHTML = `<strong>Not statistically significant (α = 0.05):</strong> |z| = ${z.toFixed(2)} sits inside ±1.96—consistent with random sampling variation.`;
       }
     }
 
@@ -594,6 +923,54 @@
     });
     updateNormal(2.8);
 
+    // ---------- SIMPSON'S PARADOX / BIAS SIMULATOR ----------
+    const simChart = new Chart(document.getElementById("simChart").getContext("2d"), {
+      type: "bar",
+      data: {
+        labels: ["Covered Group", "Pooled Average", "Underserved Group"],
+        datasets: [{
+          data: [28, 24.55, 5],
+          backgroundColor: ["#0b6e66", "#16324f", "#b4233c"],
+          borderRadius: 3,
+          maxBarThickness: 52
+        }]
+      },
+      options: {
+        indexAxis: "y",
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: { legend: { display: false } },
+        scales: {
+          x: { beginAtZero: true, max: 55, grid: { color: "#e6e2d8" }, ticks: { color: "#667080", font: { family: "IBM Plex Mono" }, callback: v => `${v}%` } },
+          y: { grid: { display: false }, ticks: { color: "#141920", font: { family: "Inter", weight: "600" } } }
+        }
+      }
+    });
+
+    function updateSim() {
+      const high = Number(document.getElementById("highRate").value);
+      const low = Number(document.getElementById("lowRate").value);
+      const share = Number(document.getElementById("lowShare").value) / 100;
+      const pooled = high * (1 - share) + low * share;
+      const gap = high - low;
+
+      document.getElementById("highRateVal").textContent = `${high}%`;
+      document.getElementById("lowRateVal").textContent = `${low}%`;
+      document.getElementById("lowShareVal").textContent = `${Math.round(share * 100)}%`;
+
+      simChart.data.datasets[0].data = [high, Number(pooled.toFixed(1)), low];
+      simChart.update();
+
+      document.getElementById("simStats").innerHTML = `
+        <div><div class="stat-item-label">Pooled Headline Avg</div><div class="stat-item-value">${pooled.toFixed(1)}%</div></div>
+        <div><div class="stat-item-label">True Subgroup Gap</div><div class="stat-item-value" style="color:var(--crimson);">${gap.toFixed(1)} pts</div></div>
+        <div><div class="stat-item-label">Hidden Drop Below Avg</div><div class="stat-item-value">${(pooled - low).toFixed(1)} pts</div></div>
+      `;
+    }
+    ["highRate", "lowRate", "lowShare"].forEach(id => document.getElementById(id).addEventListener("input", updateSim));
+    updateSim();
+
+    // ---------- POLL ----------
     document.querySelectorAll(".poll-opt").forEach(btn => {
       btn.addEventListener("click", () => {
         const msg = {
